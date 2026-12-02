@@ -1,3 +1,8 @@
 {
-  "framework": "astro"
+  "framework": "astro",
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  }
 }
