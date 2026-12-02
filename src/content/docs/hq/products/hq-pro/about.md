@@ -20,7 +20,7 @@ sidebar:
 ## In this section
 
 - [Joining a company](/hq/products/hq-pro/access/) — owner and admin invites, and the demo-gated request flow for the demo sandbox
-- [Billing and usage](/hq/products/hq-pro/billing-and-usage/) — the usage card, trial, spend limit and boxes
+- [Billing and usage](/hq/products/hq-pro/billing-and-usage/) — the usage card, included usage, spend limit and boxes
 - [Pricing API](/hq/products/hq-pro/pricing-api/) — the public `GET /v1/pricing` statement
 - [Setup channel lifecycle](/hq/products/hq-pro/setup-channel-lifecycle/) — #setup → company → cloud → billing → first agent in the desktop app
 
