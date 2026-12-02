@@ -24,9 +24,9 @@ Cards are `lifecycle_card` messages (v1). The server sets them; clients cannot m
 
 ## Plan and billing
 
-Companies created from 16 October 2026 are on usage pricing. There is no plan
-to buy: each account gets $10 of usage a month and a 30-day trial, and usage
-past $10 is billed by use. See
+Companies created from 16 October 2026 are on usage pricing. There's no plan
+to buy, since each account gets $10 of usage a month and usage past $10 is
+billed by use from signup. See
 [Billing and usage](/hq/products/hq-pro/billing-and-usage/). Starter and
 Workforce are closed to new signups. Teams that need contract terms book a
 setup call instead.
