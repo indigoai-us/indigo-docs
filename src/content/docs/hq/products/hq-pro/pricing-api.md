@@ -19,11 +19,13 @@ The JSON body contains:
   - `version` and `newSignupsFrom`, the instant the card applies to new
     signups
   - `includedUsd`: usage included each month ($10)
-  - `trial`: trial length in days (30) and the trial usage cap in dollars
-    ($500)
+  - `trial`: the length in days and usage cap in dollars of trials that
+    started before new signups stopped getting one. New signups don't get a
+    trial.
   - `meters[]`: each usage line with its id, label, unit and unit price:
     sync, gateway call, HQ MCP call, agent run, storage, secret and vault.
-    The vault line carries `waivedInTrial: true`. `unitUsd` is always the
+    The vault line carries `waivedInTrial: true`, which applies only to those
+    trials. `unitUsd` is always the
     price of one unit. Lines that HQ shows per 100 units (gateway call and
     HQ MCP call) also carry `displayPer` (100), `displayUsd` (0.10) and
     `displayText` ("$0.10 per 100 calls"), which is the price HQ shows customers.
@@ -46,8 +48,8 @@ The JSON body contains:
   prices, for accounts created before the usage card
 - `addOns`: legacy Outpost and meeting-hours pricing
 - `grandfather`: the rule for companies on the earlier Workforce price
-- `billingRules`: hosted agents billed per box from the first, and trial and
-  cancellation behavior
+- `billingRules`: hosted agents billed per box from the first, usage billing
+  from signup with no trial for new signups, and cancellation behavior
 - `writerModes`: a description of each legacy agent-overage billing mode
   (`legacy-halt`, `tiered`)
 
