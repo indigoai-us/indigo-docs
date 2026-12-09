@@ -35,9 +35,9 @@ export default defineConfig({
   integrations: [
     starlight({
       plugins: [starlightClientMermaid()],
-      title: "Indigo HQ Docs",
+      title: "HQ Docs",
       description:
-        "Documentation for Indigo HQ — the OS for AI workers.",
+        "Documentation for HQ — the company brain your AI runs on.",
       logo: {
         src: "./src/assets/logo.svg",
         replacesTitle: true,
