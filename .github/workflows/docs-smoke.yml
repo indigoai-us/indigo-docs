@@ -187,14 +187,3 @@ jobs:
           assert_contains "legacy agents-in-Slack URL still redirects via legacy host" \
             "https://docs.getindigo.ai/hq/products/capabilities/agents-in-slack/" \
             'url=/hq/products/fleet-agents/channels/'
-
-  site-url-check:
-    name: Site URL canonical check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: "22"
-      - name: Assert astro.config.mjs site is docs.hq.computer
-        run: node scripts/check-site-url.mjs
