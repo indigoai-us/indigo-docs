@@ -60,11 +60,15 @@ This adds two things to your Antigravity user setup:
 - A global HQ rule at `~/.gemini/config/rules/hq.md` with `trigger: always_on`, so every Antigravity session loads the HQ instructions.
 - An `hq` entry in `~/.gemini/config/mcp_config.json` that registers the local HQ MCP server. Other MCP servers in that file are left as they are.
 
-Inside an HQ folder, Antigravity also reads the HQ charter through `AGENTS.md`, the always-on rule in `.agents/rules/`, and HQ skills in `.agents/skills/`, which appear as slash commands.
+Inside an HQ folder, Antigravity also reads the HQ charter through `AGENTS.md`, the always-on rule in `.agents/rules/`, HQ skills in `.agents/skills/` (which appear as slash commands), and native Rust `hq-hook` guard registrations stored workspace-locally in `<hqRoot>/.agents/hooks.json` (managed by `hq reindex`, never duplicated in user-global `~/.gemini/config/hooks.json`). Those hooks enforce `SessionStart`, `PreToolUse`, `PostToolUse`, and `Stop` (when Stop compatibility holds) for company scope, secret guards, Work Mesh lifecycle, and policy reminders.
 
-Run `hq doctor` to confirm that Antigravity is detected and the MCP server is registered.
+Run `hq doctor` from any folder to confirm that Antigravity is detected and the MCP server is registered, or run `bash core/scripts/check-hq-hooks.sh --root "$PWD" --require-ledger` from an HQ workspace root to verify live hook firing.
 
-HQ's hook-based guards do not run in Antigravity yet. That covers policy injection on every prompt, the scope and secret guards, and automatic Work Mesh presence. Antigravity has a hooks API, and HQ support for it ships in a later release. Until then, policies load through the rule and `AGENTS.md` only.
+Remaining Antigravity hook gaps (documented in `.agents/rules/hq.md`):
+
+- `UserPromptSubmit`, `PreCompact`, `SessionEnd`, `SubagentStart`, `SubagentStop`, and `Notification` do not have 1:1 Antigravity hook events (`PreInvocation` and `PostInvocation` are not mapped), so read relevant policies under `companies/<company>/policies/` and repo `.claude/policies/` directly when entering a company or repo.
+- `PostToolUse` runs side effects only and cannot block or inject context back into the conversation.
+- Opaque tools (`run_workflow`, `swarm`, `define_subagent`, and `manage_task` with `Action: "send_input"`) fail closed on `PreToolUse`.
 
 Google's documentation: [Rules](https://antigravity.google/docs/rules), [MCP](https://antigravity.google/docs/mcp), [Skills](https://antigravity.google/docs/skills).
 
@@ -144,7 +148,7 @@ The CLI cannot remove hosted connectors. In ChatGPT, remove the HQ app from **Se
 | --- | --- | --- | --- | --- | --- |
 | Claude Code | Local folder link | Local HQ daemon | Local HQ daemon | Local HQ daemon | `hq install --global --runtime claude` |
 | Codex | Local folder link | Local HQ daemon | Local HQ daemon | Local HQ daemon | `hq install --global --runtime codex` |
-| Google Antigravity | Global rule + MCP entry | Local HQ daemon | Local HQ daemon | Local HQ daemon; no hook-based guards yet | `hq install --global --runtime antigravity` |
+| Google Antigravity | Global rule + MCP entry + workspace-local Rust `hq-hook` (`<hqRoot>/.agents/hooks.json`) | Local HQ daemon | Local HQ daemon | Local HQ daemon; native `SessionStart`/`PreToolUse`/`PostToolUse`/`Stop` hooks (no `UserPromptSubmit` yet) | `hq install --global --runtime antigravity` |
 | ChatGPT | Cloud membership tools; no local repo resolution | Cloud-only | Cloud-only | Local daemon-backed only; unavailable through the remote connector | ChatGPT web, Settings > Apps > Create, hosted HQ MCP URL |
 | Grok | Cloud membership tools; no local repo resolution | Cloud-only | Cloud-only | Local daemon-backed only; unavailable through the remote connector | grok.com/connectors > New Connector > Custom, hosted HQ MCP URL |
 
