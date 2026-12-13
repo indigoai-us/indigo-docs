@@ -20,8 +20,8 @@ The JSON body contains:
     signups
   - `includedUsd`: usage included each month ($10)
   - `trial`: the length in days and usage cap in dollars of trials that
-    started before new signups stopped getting one. New signups don't get a
-    trial.
+    started before new signups stopped getting one, with `newSignups: false`
+    to confirm new signups don't get a trial.
   - `meters[]`: each usage line with its id, label, unit and unit price:
     sync, gateway call, HQ MCP call, agent run, storage, secret and vault.
     The vault line carries `waivedInTrial: true`, which applies only to those
@@ -67,7 +67,7 @@ The `usage` block, shortened:
     "version": "2026-11-13",
     "newSignupsFrom": "2026-10-16T18:00:00Z",
     "includedUsd": 10,
-    "trial": { "days": 30, "capUsd": 500 },
+    "trial": { "days": 30, "capUsd": 500, "newSignups": false },
     "meters": [
       { "id": "member-sync", "label": "Sync", "unit": "sync", "unitUsd": 0.10 },
       { "id": "integration-call", "label": "Gateway call", "unit": "call", "unitUsd": 0.001, "displayPer": 100, "displayUsd": 0.10, "displayText": "$0.10 per 100 calls" },
