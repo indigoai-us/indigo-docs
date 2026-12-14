@@ -1,186 +1,152 @@
 ---
 title: Billing and usage
-description: The HQ usage card, the vault fee, the $10 of usage included each month, the spend limit, boxes and deploy extras.
+description: Prepaid rollover credits, the one-time $10 new-vault starter grant, the 16-SKU hourly rate book, auto-reload caps, pause at zero, and free local options.
 sidebar:
   order: 10
 ---
 
-Start free. $10 of usage included every month.
+HQ is free locally forever. In HQ Cloud, there are no seat fees, no monthly retainers, and no free trials. You pay only for the real infrastructure your workspace runs, drawn down hourly from prepaid rollover credits.
 
-HQ cloud is billed by use, with no plan fee and no seat price. Every account
-gets $10 of usage each month, and there's no free trial, so usage past $10 in a
-month is billed at the rates below from the day the account is created.
+- **Zero per-seat fees:** Invite every teammate, contractor, and bot in your company for `$0` per seat.
+- **One-time `$10` starter grant per new vault:** Every new cloud vault starts with a one-time `$10` (`10,000` credits) starter grant that never expires and rolls over indefinitely. There are no recurring monthly free credits.
+- **Rollover credit packs:** Buy prepaid packs from `$25` to `$5,000` (`1,000` credits = `$1.00` list, with volume discounts up to `20%` off). Purchased credits never expire.
+- **Hourly metering across 16 transparent meters:** Every meter pairs with a free local alternative, including five itemized database tables.
 
-No card is needed to sign in, deploy or use DMs. HQ asks for a card the first
-time a month's usage passes $10. With no card on file, cloud sync pauses once
-the month's $10 is used and stays paused until a card is added.
+Existing paying workspaces move through Option A conversion (`100%` of your current paid cycle converted to rollover credits plus a `20%` bonus, retiring flat plans and monthly retainers). See [Moving to prepaid rollover credits](/hq/products/hq-pro/moving-to-usage-pricing/) for transition details. Current machine-readable rates live in the [Pricing API](/hq/products/hq-pro/pricing-api/) and on the [pricing page](https://www.hqforwork.com/pricing).
 
-These prices apply to accounts created from 16 October 2026. Existing plans
-move to usage pricing on 19 December 2026, and HQ emails each account
-beforehand with what changes for it. To see your estimate or switch early, see
-[Moving to usage pricing](/hq/products/hq-pro/moving-to-usage-pricing/).
-Current rates are also on the
-[pricing page](https://www.hqforwork.com/pricing) and in the
-[Pricing API](/hq/products/hq-pro/pricing-api/).
+To run HQ on your own machines with no HQ account and no cloud billing, see [Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/).
 
-To run HQ on your own machines with no account and no cloud, see
-[Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/).
+## New-vault starter grant and rollover credit packs
 
-## The usage card
+Every new cloud vault receives a **one-time `$10` (`10,000` credits) starter grant**. Starter credits never expire and carry forward indefinitely until used. There is no recurring monthly free grant.
 
-| Usage | Price |
-|-------|-------|
-| Sync that moves files (upload, download or delete), per sync | $0.10 |
-| Gateway call: an integration or external MCP call made through HQ | $0.10 per 100 calls |
-| HQ MCP call: a call to HQ's own MCP tools | $0.10 per 100 calls |
-| Agent run | $0.05 |
-| Storage in the HQ cloud vault, including old versions of files | $2.00 per GB a month |
-| Secret stored in HQ | $0.50 per secret a month |
-| Vault | $5 per vault a month |
+No payment card is required to sign in, run HQ locally, deploy static sites, or use Direct Messages (DMs). When you use cloud infrastructure, credits burn in order:
 
-Storage and secrets are measured each day and charged for the part of the month
-you keep them.
+1. Any expiring promotional credits (if present) burn first.
+2. Your one-time `$10` (`10,000` credits) new-vault starter grant burns before paid packs.
+3. Purchased rollover credit packs burn oldest first and never expire.
 
-## The vault fee
+### Credit pack ladder
 
-Each company vault and each personal vault costs $5 a month. The vault fee is
-a usage line like the others:
+List pricing is `1,000` credits per `$1.00`. Larger packs include built-in volume discounts up to `20%` off, and every purchased credit rolls over indefinitely with no expiration date.
 
-- The $10 of monthly usage covers it, so an account with one vault and little
-  other usage pays nothing.
-- It counts toward the $10 point at which HQ asks for a card.
+| Pack | Face value | Credits granted | Volume discount | Price | Effective rate per 1k credits | Expiration |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **Starter Pack** | $25 | 25,000 | 0% | $25 | $1.00 | Never expires |
+| **Team Pack** | $100 | 100,000 | 0% | $100 | $1.00 | Never expires |
+| **Growth Pack** | $500 | 500,000 | 5% | $475 | $0.95 | Never expires |
+| **Business Pack** | $1,000 | 1,000,000 | 10% | $900 | $0.90 | Never expires |
+| **Scale Pack** | $2,500 | 2,500,000 | 15% | $2,125 | $0.85 | Never expires |
+| **Enterprise Pack** | $5,000 | 5,000,000 | 20% | $4,000 | $0.80 | Never expires |
 
-## Included usage
+### Existing trials
 
-Every account gets $10 of usage each month. The Billing page in the HQ console
-and your invoice show the $10 as a discount on the month's usage. Unused
-credit does not carry over to the next month.
+New signups do not receive a trial. Any account that already had an active legacy trial before new-signup trials ended keeps that trial until its scheduled end date, then transitions onto standard prepaid credits.
 
-## Trials that already started
+## 16-SKU hourly rate book
 
-An account that was already in a free trial when new signups stopped getting
-one keeps that trial, on the same terms, until its end date. After the trial
-ends, the account is billed like any other.
+All cloud usage settles every UTC hour against 16 plain-English infrastructure meters, followed by a daily finalized statement in Billing.
 
-## What is free
+- **Continuous resources use a standard `730`-hour month** (`365 * 24 / 12`), with exact sub-credit carry so 730 hours equals the exact monthly list rate with zero rounding drift across 28-, 30-, or 31-day months.
+- **Event resources bill hourly** on exact operations, gigabytes, tokens, or bot minutes consumed in that hour.
+- **Every meter has a free local alternative** so your team can move any workload back to your own machines at any time.
 
-| Always free |
-|-------------|
-| Deploys, with no limit |
-| Direct messages (DMs) |
-| Background AI that HQ runs for you |
-| HQ core on your computer: your files, knowledge, skills, workers and projects |
-| Local search and the other local `hq` CLI commands |
-| Running HQ in Claude Code, Codex or Cursor with your own AI subscription |
-| Syncs that only upload session logs or only clean up, and syncs that find nothing to move or fail |
+### Databases (5 itemized tables)
 
-## Spend limit
+Your daily statement expands **Databases** into five separate tables so you can see exactly which workloads drive spend. All five tables bill at **`6.25` credits (`$0.00625`) per `10,000` operations**.
 
-Usage stops at a spend limit of $100 a month by default. An owner or admin
-can change it on the Billing page in the HQ console, from $0 up to $10,000 a
-month, or remove it. A limit of $0 pauses usage once the month's $10 is used.
-With no limit, nothing pauses as usage grows and no warning email is sent.
-Accounts moved onto usage pricing from an existing plan with a card on file
-start with no limit. HQ sends a warning email at 80% of the limit.
+| Meter | What it runs | Rate (credits and USD) | Free local alternative |
+| --- | --- | --- | --- |
+| **Permissions and Access Table** | File, folder, and role permission checks across shared workspaces | 6.25 cr ($0.00625) / 10k ops | Local machine filesystem permissions |
+| **Search Index Table** | Hosted full-text and semantic index across synced files | 6.25 cr ($0.00625) / 10k ops | Local search index (`hq search` / `qmd`) |
+| **Sync and Audit Ledger Table** | File sync checkpoints, version manifests, and deletion history | 6.25 cr ($0.00625) / 10k ops | Local Git history and folder snapshots |
+| **Workspace Directory Table** | Members, projects, company records, and real-time workspace mesh | 6.25 cr ($0.00625) / 10k ops | Local project files and workspace config |
+| **Activity and Usage Table** | Workspace analytics, hourly balance checks, and daily audit rollups | 6.25 cr ($0.00625) / 10k ops | Local session logs on your machine |
 
-Only billed usage counts toward the spend limit. When
-the limit is reached, HQ pauses cloud sync uploads, new secrets and
-integration calls until the next month or until an owner or admin raises or
-removes the limit. Deploys, DMs and sign-in never pause.
+### Vault and security (3 continuous meters, 730h standard)
 
-## Why cloud sync pauses
+| Meter | Hourly rate | Monthly rate (730h) | Free local alternative |
+| --- | --- | --- | --- |
+| **Encrypted Vault Storage** | 0.1575 cr / GB-hr | 115 cr ($0.115) / GB-mo | Your local disk or private Git repository |
+| **Isolated Vault Encryption Key** | 6.8493 cr / vault-hr | 5,000 cr ($5.00) / vault-mo (`$0` while lazy before cloud sync writes) | Local disk encryption on your machine |
+| **Encrypted Secrets Store** | 0.5233 cr / secret-hr | 382 cr ($0.382) / secret-mo | Local environment variables or OS keychain |
 
-Cloud sync pauses for one of these reasons:
+An uninitialized (lazy) vault with no cloud writes incurs `$0` for its encryption key until you actively sync files or store cloud secrets.
 
-- **No card on file.** Usage past the month's $10 with no card on file pauses
-  cloud sync until a card is added, and for a personal account only
-  personal-vault sync pauses.
-- **Spend limit.** The month's billed usage reached the spend limit. Sync
-  uploads, new secrets and integration calls pause until the next month or
-  until the limit is raised or removed.
+### Cloud machines (4 opt-in compute meters, 730h standard)
 
-Usage is measured once a day, so a pause can start up to a day after the
-point is crossed. Deploys and DMs never pause.
+Cloud Machines run hosted Fleet Agents and Outposts on dedicated isolated Linux hosts. They are **opt-in and off by default**. Machines bill only for active running hours; stopped or paused machines bill `0` credits per hour.
 
-## Boxes
+| Meter | Capacity | Hourly rate | Monthly equivalent (730h) | Free local alternative |
+| --- | --- | --- | --- | --- |
+| **Cloud Machine, Personal (2 GB)** | 1 vCPU, 2 GB RAM | 176.75 cr / hr ($0.177) | 129,030 cr ($129.03) / mo | Run locally on your own laptop |
+| **Cloud Machine, Standard (4 GB)** | 2 vCPU, 4 GB RAM | 303.79 cr / hr ($0.304) | 221,770 cr ($221.77) / mo | Run locally or on your own Linux host |
+| **Cloud Machine, Pro (8 GB)** | 2 vCPU, 8 GB RAM | 499.07 cr / hr ($0.499) | 364,320 cr ($364.32) / mo | Run on your own self-hosted server |
+| **Cloud Machine, Power (16 GB)** | 4 vCPU, 16 GB RAM | 949.25 cr / hr ($0.949) | 692,950 cr ($692.95) / mo | Run on your own dedicated hardware |
 
-Hosted agents and Outposts run on their own boxes. Boxes are billed per box,
-separately from usage, and the $10 of monthly usage does not cover them.
+Provisioning a Cloud Machine requires a payment card on file or a funded credit balance. Self-run (external) bots carry `$0` machine cost. See [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/) for resizing and lifecycle rules.
 
-| Size | Instance type | Price |
-|------|---------------|-------|
-| Small | t3.small | $100 a month |
-| Medium | t3.medium | $200 a month |
-| Large | t3.large | $400 a month |
-| XLarge | t3.xlarge | $800 a month |
+### Network, relay, and opt-in services (4 event meters)
 
-These prices apply to new boxes on accounts created from 16 October 2026.
-Boxes that existing customers already run keep their current price. See
-[Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/).
+| Meter | Default | Rate (credits and USD) | What it covers | Free local alternative |
+| --- | --- | --- | --- | --- |
+| **Vault Sync Transfer** | Active when syncing | 425 cr ($0.425) / GB | Outbound encrypted file downloads synced to teammates and cloud bots | Local LAN or private Git sync |
+| **API and Real-Time Relay** | Active on cloud | 6.25 cr ($0.00625) / 10k DCU | Authenticated workspace API calls, webhooks, and live relay messages | Local CLI and direct local MCP tools |
+| **Managed AI Pass-Through (Opt-In)** | Off by default | 15.8 cr ($0.0158) / 1k tokens | Optional HQ-routed AI models and embeddings when turned on | Bring your own AI provider keys (`$0` from HQ) |
+| **Meeting Capture Bot (Opt-In)** | Off by default | 2,500 cr ($2.50) / bot-hr (41.67 cr / min) | Automated call recording and transcript capture when invited | Upload local audio or paste transcripts directly |
 
-A hosted agent needs a card on file before it is created. Self-run (external)
-agents have no fee.
+## Auto-reload, spending caps, and spike protection
 
-## When usage starts
+You stay in full control of what your card can be charged each month:
 
-Usage starts when you sign in to HQ and use a cloud service, such as sync,
-storage or secrets. HQ core and the local `hq` CLI commands never count as
-usage. To install HQ with no account, see
-[Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/).
+- **One-click consent confirmation:** Auto-reload never charges a saved card until a company owner or admin opens Billing, chooses a reload pack (`$25` to `$5,000`), sets a spending ceiling, and confirms with one click. Company owners and admins can buy rollover credit packs and configure auto-reload; company members have read-only access to the balance and usage breakdown.
+- **Monthly hard cap or no monthly cap:** Choose a monthly hard cap (`$100` default, `$25` minimum, adjustable at any time) or explicitly select **No monthly cap** if you want reloads to continue uninterrupted. Auto-reload never exceeds your selected monthly cap.
+- **No mid-workday spike holds:** HQ never freezes your workspace in the middle of a launch or migration because usage spiked. Activity above 3x your normal pace continues debiting up to your monthly cap and sends an admin alert within 60 minutes.
+- **Fast bug refunds:** If an HQ software bug ever causes unexpected sync, database, or compute usage, HQ refunds those credits back to your balance as rollover credits promptly.
 
-## Deploys
+## Pause at zero and under-60-second resume
 
-Deploys are free and are never blocked by usage limits. They need an HQ sign-in
-so HQ knows whose site it is.
+When auto-reload is off, unconfirmed, declined, or at its monthly cap, HQ shows countdown banners in Console and Desktop at **7 days**, **3 days**, and **1 day** of remaining balance.
 
-1. Sign in with `/hq-login` in Claude Code, or `hq login` in a terminal.
-2. Run `/deploy` in Claude Code or Codex from your HQ folder and say what to
-   publish. If you do not belong to a company, the site deploys under your own
-   name.
+If your balance reaches `0` credits, cloud writes pause cleanly while your local workspace stays fully usable:
 
-These deploy extras are not free:
+| Always live and free at zero credits | Pauses cleanly at zero credits |
+| --- | --- |
+| Local HQ workspace (files, knowledge, skills, workers, projects, Git repos) | Cloud sync uploads and writes |
+| Local `hq` CLI commands and local search (`hq search` / `qmd`) | Hosted agent runs and paid relay calls |
+| Sign-in and session refresh | Opt-in background AI and meeting capture bots |
+| Direct Messages (DMs) | Hosted smart search indexing |
+| Live deployed sites (reads) | Running Cloud Machines (after a 15-minute graceful snapshot window) |
+| Downloading existing cloud vault files | Held cloud storage and vault key debits pause while stopped |
+| Billing pages in HQ Console and HQ Desktop | |
 
-- A custom hostname for one app costs $20 a month per hostname.
-- A custom base domain, which serves every app in the company under your own
-  domain, costs $500 a month per company.
-- Remote databases (`hq db provision`).
-- Secrets that a deployed app reads from HQ. These count as secrets stored in
-  HQ.
+Any small fractional usage from the final active hour settles automatically on your next credit pack purchase or reload. Adding credits, confirming auto-reload, or raising your monthly cap resumes cloud services and restarts paused Cloud Machines in **under 60 seconds**.
 
-Custom domains are usage add-ons on every account. They need a card on file
-and a company admin or owner to add them.
+## Deploys and custom domains
 
-## Controlling sync
+Publishing and serving standard HQ deploys is free and never pauses at zero credits. You only need an HQ sign-in so HQ knows which account owns the site:
 
-Sync is the usage that grows fastest for most people. Each sync that moves
-files costs $0.10. To sync less:
+1. Sign in with `/hq-login` in your AI tool, or `hq login` in a terminal.
+2. Run `/deploy` from your HQ folder and state what to publish.
 
-- **Desktop app.** Open Settings, then Sync. "Sync on launch", "Auto-sync" and
-  "Instant sync" control when HQ syncs on its own. "Also sync my personal HQ
-  files to the cloud" uploads everything in your HQ folder outside cloud
-  companies, including companies you keep local.
-- **HQ background service.** If you installed it with `hq daemon install`,
-  pause its sync with `hq daemon sync pause`, or turn it off for this computer
-  with `hq daemon disable sync`.
-- **Sync commands.** `hq sync push`, `hq sync pull`, `hq sync now`,
-  `hq team-sync` and the `/hq-sync` skill all sync when you run them.
-- **Skills that sync.** While you are signed in, a few HQ skills push files to
-  your personal vault. `/handoff` does this to save session state.
+Optional deploy add-ons require a payment method on file and a company admin or owner:
 
-To stop all cloud activity, sign out:
+- **Per-app custom hostname:** `$20` a month per hostname.
+- **Custom base domain:** `$500` a month per company, covering every deployed app under your own apex domain.
+- **Secrets read by a deployed app:** Metered under the Encrypted Secrets Store rate above.
 
-```bash
-hq logout
-```
+See [Custom Deploy Domains](/hq/products/hq-deploy/custom-domains/) for DNS setup.
 
-## Check your usage
+## Controlling sync and checking usage
 
-The Billing page in the HQ console shows this month's usage by line, how much
-of your $10 is left, and your spend limit. If it shows usage you did not
-expect, check [Controlling sync](#controlling-sync) for anything that is still
-syncing.
+Open the **Billing** page in HQ Console or HQ Desktop to view your live credit balance, hourly burn today, expandable 5-table Database breakdown, daily itemized statements, and auto-reload cap settings.
 
-## Larger teams
+To reduce cloud sync usage on a computer:
 
-For contract pricing, invoicing or a private deployment, choose **Book a setup
-call** on the [pricing page](https://www.hqforwork.com/pricing).
+- **HQ Desktop:** Open **Settings -> Sync** to turn cloud sync off per vault, or disable **Sync on launch**, **Auto-sync**, and **Instant sync**.
+- **HQ background service:** Run `hq daemon sync pause` to pause sync temporarily, or `hq daemon disable sync` to stop background syncing on that computer.
+- **Sign out locally:** Run `hq logout` to stop all cloud activity while keeping your local HQ folder intact.
+
+## Larger teams and custom agreements
+
+For invoiced credit commitments, custom security reviews, or dedicated private deployments, choose **Book a setup call** on the [pricing page](https://www.hqforwork.com/pricing).

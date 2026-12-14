@@ -148,7 +148,10 @@ export function findViolations(markdown, file = '<fixture>') {
 
       const fixedDollarFigure = /(?:\$\s*\d[\d,]*(?:\.\d{1,2})?|\bUSD\s*\d[\d,]*(?:\.\d{1,2})?|\d[\d,]*(?:\.\d{1,2})?\s*USD\b)/i;
       const priceScopes = block.tableScoped ? [scope] : scope.split(/\b(?:while|whereas|but)\b|;/i);
-      if (priceScopes.some((priceScope) => /\benterprise\b/i.test(priceScope) && fixedDollarFigure.test(priceScope))) {
+      if (priceScopes.some((priceScope) => {
+        const enterpriseWithoutCreditPack = priceScope.replace(/\benterprise\s+pack\b/gi, '');
+        return /\benterprise\b/i.test(enterpriseWithoutCreditPack) && fixedDollarFigure.test(enterpriseWithoutCreditPack);
+      })) {
         violations.push({
           code: 'fixed-enterprise-dollar-price',
           file,
@@ -230,12 +233,13 @@ function runNegativeControls() {
   const accurateComparisons = [
     'Workforce costs $500 per month, while Enterprise uses custom pricing.',
     'Enterprise uses custom pricing; Workforce costs $500 per month.',
+    '### Credit pack ladder\n\n| Pack | Face value | Price |\n| --- | --- | --- |\n| **Enterprise Pack** | $5,000 | $4,000 |',
   ];
   if (accurateComparisons.some((copy) => findViolations(copy).some(({ code }) => code === 'fixed-enterprise-dollar-price'))) {
-    console.error('FAIL positive control: misattributed Workforce price to Enterprise');
+    console.error('FAIL positive control: misattributed Workforce or Enterprise Pack credit price to Enterprise plan');
     failures.push('Workforce/Enterprise price comparison');
   } else {
-    console.log('PASS positive control: does not attribute the Workforce price to Enterprise');
+    console.log('PASS positive control: does not attribute Workforce or Enterprise Pack credit price to Enterprise plan');
   }
   return failures;
 }

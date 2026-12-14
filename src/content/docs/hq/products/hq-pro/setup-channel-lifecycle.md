@@ -24,46 +24,41 @@ Cards are `lifecycle_card` messages (v1). The server sets them; clients cannot m
 
 ## Plan and billing
 
-Companies created from 16 October 2026 are on usage pricing. There's no plan
-to buy, since each account gets $10 of usage a month and usage past $10 is
-billed by use from signup. See
-[Billing and usage](/hq/products/hq-pro/billing-and-usage/). Starter and
-Workforce are closed to new signups. Teams that need contract terms book a
-setup call instead.
+HQ Cloud runs on **Prepaid Rollover Credits** billed hourly against 16
+infrastructure meters, with zero seat fees, zero monthly retainers, and zero
+free trials. Every new cloud vault receives a one-time `$10` (`10,000` credits)
+starter grant that never expires (with no recurring monthly free credits), and
+rollover credit packs run from `$25` to `$5,000` (`0%` to `20%` volume
+discounts, never expire). See
+[Billing and usage](/hq/products/hq-pro/billing-and-usage/). Teams that need
+custom invoicing or private deployments can book a setup call instead.
 
-Agents are available on every account a la carte: self-run bots are free, and
-a hosted agent is billed per box and needs billing set up.
+Agents are available on every account a la carte: self-run bots are `$0`, and a
+hosted Cloud Machine draws hourly from your prepaid credit balance (requiring a
+card or funded balance before creation).
 
-### Companies that signed up earlier
+### Workspaces transitioning from earlier plans
 
-Companies created before 16 October 2026 stay on their current plan until
-19 December 2026, when existing plans move to usage pricing. Workforce (plan
-id `team`, $500 a month) is closed to every company not already paying for
-it, whatever the company's creation date. Step 3 still lists Workforce, but
-choosing it for such a company returns the card to a blocked state with the
-refusal message; a Starter company's next step is switching to usage
-pricing. Companies already on Workforce keep it until 19 December 2026. Stay
-on Starter is a real action (`skipped`). Creating an agent does not require
-Workforce.
+Existing paying workspaces move to Prepaid Rollover Credits under Option A:
+`100%` of your current paid billing cycle converts into rollover credits plus a
+`20%` migration bonus (at least `$25` in credits), retiring legacy flat plans
+and monthly retainers. Auto-reload stays off until a company owner or admin confirms a
+refill pack and monthly hard cap (or **No monthly cap**) in one click. See
+[Moving to prepaid rollover credits](/hq/products/hq-pro/moving-to-usage-pricing/).
 
-Starter is a hard-capped free plan, not a trial, and it is closed to new
-signups (since 16 October 2026). It covers up to 5 members, 10 secrets, 10 GB
-of storage and 3 connected integrations. Deploys are unlimited on every plan.
-MCP and Atlas are not included. Going over a capped ceiling locks
-the workspace read-only for creates until an owner trims back under it or
-upgrades; nothing is deleted.
-
-Workforce removes the member, secret, storage and integration ceilings (all
-of them are unlimited on Workforce) and adds hosted MCP and
-Atlas.
+Legacy Starter and Workforce flat plans are closed to new signups. Creating a
+hosted agent does not require a flat plan.
 
 ## First agent
 
-Step 4 is optional and available on every account. No plan includes hosted agents: each hosted agent is billed per box at its size, from the first agent, and needs billing set up. Self-run bots are free. See [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/).
+Step 4 is optional and available on every account. Hosted Cloud Machines bill
+hourly from prepaid rollover credits based on machine size and require a card
+or funded balance before creation. Self-run bots are free (`$0`). See
+[Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/).
 
 ## Agent channel
 
-Submitting create-agent mints the agent and an invite-only company-scoped channel immediately. Setup finishes in that channel: a locked composer while the box is provisioning, then the agent's first message. Agent settings live in the existing agent-detail side pane — there is no separate agent settings tab.
+Submitting create-agent mints the agent and an invite-only company-scoped channel immediately. Setup finishes in that channel: a locked composer while the machine is provisioning, then the agent's first message. Agent settings live in the existing agent-detail side pane, with no separate agent settings tab.
 
 ## Company channel tabs
 

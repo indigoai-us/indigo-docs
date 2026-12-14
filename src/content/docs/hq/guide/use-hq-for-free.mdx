@@ -33,7 +33,7 @@ You need the three things in this table.
 
 If you want sync, sharing, hosted agents and deploys without running anything
 yourself, [sign up free](https://www.hqforwork.com/pricing) for HQ cloud
-instead. HQ cloud is billed by use; see
+instead. HQ cloud runs on prepaid rollover credits billed hourly; see
 [Billing and usage](/hq/products/hq-pro/billing-and-usage/).
 
 ## What runs on your own machines
@@ -139,15 +139,14 @@ What happens when a vault's sync is off:
 
 - This computer stops uploading and downloading that vault. Other vaults keep
   syncing.
-- Syncs from this computer stop counting toward usage. Turning sync off does
-  not stop all charges for the vault:
-  - Files already in the HQ cloud are still stored, and storage is still
-    billed.
-  - The vault's per-vault fee continues.
+- Syncs from this computer stop adding sync transfer or database activity. Turning sync off does
+  not stop all held-resource metering for an active cloud vault:
+  - Files already stored in the HQ cloud continue metering hourly (`115` credits per GB-month).
+  - An initialized cloud vault's isolated encryption key continues metering hourly (`5,000` credits per vault-month; `$0` while lazy before cloud writes).
   - Teammates who still sync that vault keep adding usage.
 
-  See [Billing and usage](/hq/products/hq-pro/billing-and-usage/) for how
-  storage and the vault fee are billed.
+  See [Billing and usage](/hq/products/hq-pro/billing-and-usage/) for the full
+  16-SKU hourly rate book.
 - Your files stay on this computer, unchanged.
 - Teammates stop getting this computer's changes to that vault. For your
   personal vault, your other computers stop getting them.
@@ -182,13 +181,16 @@ These features use the HQ cloud and need an HQ sign-in.
 - Hosted agents, and local bots
 - HQ MCP and integration calls
 
-When you turn the cloud on, HQ cloud is billed by use with $10 of usage
-included each month. Deploys and DMs are free, and no card is needed until a
-month's usage passes $10. See
+When you turn the cloud on, every new cloud vault receives a one-time $10
+(10,000 credits) starter grant that never expires and rolls over indefinitely
+(with no recurring monthly free credits). Cloud usage settles hourly across 16
+transparent infrastructure meters, deploys and DMs stay free, and no card is
+needed until your starter grant runs low or you launch a cloud machine. See
 [Billing and usage](/hq/products/hq-pro/billing-and-usage/).
 
-Hosted agents are billed per box by size and need a card on file before they
-are created. Local bots have no box fee.
+Hosted Cloud Machines are opt-in, billed hourly from your prepaid credit
+balance, and require a card or funded balance before creation. Self-run local
+bots have no machine fee.
 
 ## Talk to us about an enterprise deployment
 
@@ -204,9 +206,8 @@ changed by HQ.
 
 - Each company and each personal account gets its own storage bucket in the
   HQ cloud. Other accounts cannot read it.
-- Files in that bucket are encrypted at rest. Depending on the account, the
-  key is one made for that account alone, a key HQ manages, or Amazon S3's
-  default encryption.
+- Files in that bucket are encrypted at rest with a dedicated vault encryption
+  key managed for your workspace.
 - HQ is not end-to-end encrypted. The HQ service can decrypt your synced files
   so it can sync and serve them.
 

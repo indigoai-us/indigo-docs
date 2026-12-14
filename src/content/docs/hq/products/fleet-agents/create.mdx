@@ -1,11 +1,11 @@
 ---
 title: Create an agent
-description: Choose a Fleet Agent size, review its monthly cost, provision the runtime, and complete authentication.
+description: Choose a Cloud Machine size, review its hourly credit rate, provision the runtime, and complete authentication.
 sidebar:
   order: 2
 ---
 
-Create Fleet Agents from the **Bots** page for a company in HQ Console or with `hq agents provision`. Both paths let you choose the box size and show the company-specific monthly price before anything is provisioned. The setup creates the agent's identity, membership, vault workspace, managed runtime, and selected authentication method as one resumable flow.
+Create Fleet Agents from the **Bots** page for a company in HQ Console or with `hq agents provision`. Both paths let you choose the Cloud Machine size and show the exact hourly credit rate (and 730-hour monthly equivalent) before anything is provisioned. The setup creates the agent's identity, membership, vault workspace, managed runtime, and selected authentication method as one resumable flow.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ You need:
 - permission to manage agents for the company;
 - a provider account or API key supported by the Console;
 - permission to install apps in Slack if you plan to connect Slack; and
-- approval for the recurring price shown by the Console before activation.
+- a payment card on file or funded prepaid credit balance, plus approval for the hourly credit rate shown by the Console before activation.
 
 Provider choices can vary by account and release. Use the options shown in your Console.
 
@@ -28,7 +28,7 @@ Choose an agent handle and complete its public profile. The handle becomes part 
 
 ## 2. Choose a size and review the cost
 
-Choose **Small**, **Medium**, **Large**, or **XLarge** based on the work the agent will perform. Accounts still on the earlier ladder see **Basic**, **Power**, and **Dev** instead. The Console shows the capacity and applicable monthly price on each card. Contract pricing, plan inclusions, sponsorships, and account-specific overrides can change the amount, including making a size $0 for a company that is not billed per agent.
+Choose **Personal 2 GB** (`small`), **Standard 4 GB** (`medium`), **Pro 8 GB** (`large`), or **Power 16 GB** (`xlarge`) based on the work the agent will perform. The Console shows the capacity, hourly credit rate, and 730-hour monthly equivalent on each card. Volume credit-pack discounts (up to `20%` off) lower your effective rate automatically.
 
 The CLI exposes the same choice and quote:
 
@@ -36,9 +36,9 @@ The CLI exposes the same choice and quote:
 hq agents provision "Fleet Scout" --company acme --size medium
 ```
 
-`--size` picks the size. The accepted names depend on the company's size ladder. Companies on usage pricing (accounts created from 16 October 2026) use `small`, `medium`, `large`, or `xlarge`; there the legacy names `basic`, `power`, and `dev` also work and map to `small`, `medium`, and `large`. Companies still on the earlier ladder use `basic`, `power`, or `dev`. The CLI refuses a size the company's ladder does not offer. Before provisioning, the CLI prints the selected size, capacity, and company-specific monthly price, then asks for confirmation. Add `--yes` only for an already-reviewed automated flow.
+`--size` picks the Cloud Machine size (`small`, `medium`, `large`, or `xlarge`; legacy aliases `basic`, `power`, and `dev` map to `small`, `medium`, and `large`). Before provisioning, the CLI prints the selected size, capacity, and credit rate, then asks for confirmation. Add `--yes` only for an already-reviewed automated flow.
 
-See [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/) for the size ladder and plan inclusions.
+See [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/) for the complete Cloud Machine size ladder and hourly credit rates.
 
 ## 3. Choose a provider and authentication method
 
@@ -60,7 +60,7 @@ The provider, model, and authentication method must agree. For example, ChatGPT 
 
 ## 4. Confirm and provision
 
-Review the selected size and exact recurring price displayed in the Console or CLI, then create the agent. Charging starts when the agent is created. HQ then works through the setup stages:
+Review the selected size and hourly credit rate displayed in the Console or CLI, then create the agent. Hourly metering starts when the machine is running and stops whenever the machine is stopped (`0` credits per hour). HQ then works through the setup stages:
 
 1. create the agent identity and company membership;
 2. prepare the vault workspace and access grants;
