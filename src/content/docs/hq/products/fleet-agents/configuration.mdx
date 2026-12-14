@@ -36,7 +36,7 @@ Expand a channel row to inspect its settings and connection details. Connected P
 | Membership role | Company permissions granted to the agent | An agent can be a member or admin, but cannot become the company owner. |
 | Owners | People responsible for the agent | The creator is the initial owner. Additional ownership is shown only when enabled for the company. |
 | Groups | Company groups the agent belongs to | Use groups for organization and policy-driven access. |
-| Agent size | Runtime capacity and concurrency | Shows the current size, lanes, workers, and company-specific monthly price. Open the picker to compare Small, Medium, Large, and XLarge (Basic, Power, and Dev on accounts still on the earlier ladder). See [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/). |
+| Agent size | Runtime capacity and concurrency | Shows the current Cloud Machine size, lanes, workers, and hourly credit rate. Open the picker to compare Personal 2 GB (`small`), Standard 4 GB (`medium`), Pro 8 GB (`large`), and Power 16 GB (`xlarge`). See [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/). |
 | HQ MCP | Agent connection to HQ tools and context | Owners and admins manage it under **Integrations > For Agents** while the runtime is running. |
 | Slack | Slack app connection and diagnostics | Attach, finish a pending install, inspect delivery, or intentionally detach the app. |
 | Telegram | Telegram bot connection and caller group | Connect a managed bot or supply a token, then choose who can call it. |
@@ -64,6 +64,6 @@ Keep the title short and make the description operational. Channel users should 
 
 ## Managed settings
 
-Changing an agent's box size is a confirmed billing action available from Agent Settings — see [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/). The backend also supports lower-level controls for autoscaling, caller email allowlists, provider migration, and direct MCP state. These are API or control-plane fields, not standard Agent Settings controls. An invalid value can prevent the runtime from starting or reject channel callers.
+Changing an agent's machine size is a confirmed billing action available from Agent Settings; see [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/). The backend also supports lower-level controls for autoscaling, caller email allowlists, provider migration, and direct MCP state. These are API or control-plane fields, not standard Agent Settings controls. An invalid value can prevent the runtime from starting or reject channel callers.
 
 Credentials are stored as vault references. Raw provider keys and channel tokens are never returned by the settings API.
