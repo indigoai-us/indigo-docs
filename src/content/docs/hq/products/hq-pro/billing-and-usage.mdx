@@ -1,6 +1,6 @@
 ---
 title: Billing and usage
-description: Prepaid rollover credits, the one-time $10 new-vault starter grant, the 16-SKU hourly rate book, auto-reload caps, pause at zero, and free local options.
+description: Prepaid rollover credits, the one-time $10 new-vault starter grant, the 16-SKU hourly rate book, auto-reload caps, the -$100 negative balance buffer, and free local options.
 sidebar:
   order: 10
 ---
@@ -104,13 +104,13 @@ You stay in full control of what your card can be charged each month:
 - **No mid-workday spike holds:** HQ never freezes your workspace in the middle of a launch or migration because usage spiked. Activity above 3x your normal pace continues debiting up to your monthly cap and sends an admin alert within 60 minutes.
 - **Fast bug refunds:** If an HQ software bug ever causes unexpected sync, database, or compute usage, HQ refunds those credits back to your balance as rollover credits promptly.
 
-## Pause at zero and under-60-second resume
+## Negative balance buffer and under-60-second resume
 
 When auto-reload is off, unconfirmed, declined, or at its monthly cap, HQ shows countdown banners in Console and Desktop at **7 days**, **3 days**, and **1 day** of remaining balance.
 
-If your balance reaches `0` credits, cloud writes pause cleanly while your local workspace stays fully usable:
+**`-$100` negative balance buffer:** Cloud services keep running up to `-$100` (`-100,000` credits) so your team is not cut off abruptly when your balance reaches `$0`. At `-$100`, cloud sync writes, hosted runs, and Cloud Machines pause cleanly while local HQ stays active. Adding credits pays off the negative balance first and resumes cloud services in under a minute.
 
-| Always live and free at zero credits | Pauses cleanly at zero credits |
+| Always live and free when paused | Pauses cleanly at the `-$100` limit |
 | --- | --- |
 | Local HQ workspace (files, knowledge, skills, workers, projects, Git repos) | Cloud sync uploads and writes |
 | Local `hq` CLI commands and local search (`hq search` / `qmd`) | Hosted agent runs and paid relay calls |
@@ -120,11 +120,11 @@ If your balance reaches `0` credits, cloud writes pause cleanly while your local
 | Downloading existing cloud vault files | Held cloud storage and vault key debits pause while stopped |
 | Billing pages in HQ Console and HQ Desktop | |
 
-Any small fractional usage from the final active hour settles automatically on your next credit pack purchase or reload. Adding credits, confirming auto-reload, or raising your monthly cap resumes cloud services and restarts paused Cloud Machines in **under 60 seconds**.
+Adding credits, confirming auto-reload, or raising your monthly cap pays off any negative balance first, resumes cloud services, and restarts paused Cloud Machines in **under 60 seconds**.
 
 ## Deploys and custom domains
 
-Publishing and serving standard HQ deploys is free and never pauses at zero credits. You only need an HQ sign-in so HQ knows which account owns the site:
+Publishing and serving standard HQ deploys is free and never pauses when cloud credits run out. You only need an HQ sign-in so HQ knows which account owns the site:
 
 1. Sign in with `/hq-login` in your AI tool, or `hq login` in a terminal.
 2. Run `/deploy` from your HQ folder and state what to publish.
