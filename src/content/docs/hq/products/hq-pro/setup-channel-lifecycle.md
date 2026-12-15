@@ -26,10 +26,10 @@ Cards are `lifecycle_card` messages (v1). The server sets them; clients cannot m
 
 HQ Cloud runs on **Prepaid Rollover Credits** billed hourly against 16
 infrastructure meters, with zero seat fees, zero monthly retainers, and zero
-free trials. Every new cloud vault receives a one-time `$10` (`10,000` credits)
-starter grant that never expires (with no recurring monthly free credits), and
-rollover credit packs run from `$25` to `$5,000` (`0%` to `20%` volume
-discounts, never expire). See
+free trials. Every new cloud vault receives a one-time 10K starter credit grant
+(`$10`, expires 12 months from grant, with no recurring monthly free credits), and
+rollover credit packs run from `25K` (`$25`) to `5M` (`$4,000`, `0%` to `20%` volume
+discounts, expire 12 months from purchase). See
 [Billing and usage](/hq/products/hq-pro/billing-and-usage/). Teams that need
 custom invoicing or private deployments can book a setup call instead.
 
