@@ -141,12 +141,11 @@ What happens when a vault's sync is off:
   syncing.
 - Syncs from this computer stop adding sync transfer or database activity. Turning sync off does
   not stop all held-resource metering for an active cloud vault:
-  - Files already stored in the HQ cloud continue metering hourly (`115` credits per GB-month).
-  - An initialized cloud vault's isolated encryption key continues metering hourly (`5,000` credits per vault-month; `$0` while lazy before cloud writes).
+  - Files already stored in HQ Cloud and an initialized cloud vault's encryption key continue metering under Workspace and Sync (`$0` while lazy before cloud writes).
   - Teammates who still sync that vault keep adding usage.
 
-  See [Billing and usage](/hq/products/hq-pro/billing-and-usage/) for the full
-  16-SKU hourly rate book.
+  See [Billing and usage](/hq/products/hq-pro/billing-and-usage/) for how
+  Published Add-Ons and Metered Variable Services work.
 - Your files stay on this computer, unchanged.
 - Teammates stop getting this computer's changes to that vault. For your
   personal vault, your other computers stop getting them.
@@ -181,12 +180,13 @@ These features use the HQ cloud and need an HQ sign-in.
 - Hosted agents, and local bots
 - HQ MCP and integration calls
 
-When you turn the cloud on, every new cloud vault receives a one-time $10
-(10,000 credits) starter grant that never expires and rolls over indefinitely
-(with no recurring monthly free credits). Cloud usage settles hourly across 16
-transparent infrastructure meters, deploys and DMs stay free, and no card is
-needed until your starter grant runs low or you launch a cloud machine. See
-[Billing and usage](/hq/products/hq-pro/billing-and-usage/).
+When you turn the cloud on, every new cloud vault receives a one-time 10K
+starter credit grant ($10) that rolls over month to month and expires 12 months
+from grant (with no recurring monthly free credits). Cloud usage settles hourly
+across Published Add-Ons (Cloud Bots, Meeting Capture, opt-in Hosted AI) and
+Metered Variable Services (Workspace and Sync), deploys and DMs stay free, and
+no card is needed until your starter grant runs low or you launch a cloud
+machine. See [Billing and usage](/hq/products/hq-pro/billing-and-usage/).
 
 Hosted Cloud Machines are opt-in, billed hourly from your prepaid credit
 balance, and require a card or funded balance before creation. Self-run local

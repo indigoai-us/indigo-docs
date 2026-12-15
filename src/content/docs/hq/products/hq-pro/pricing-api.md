@@ -151,41 +151,28 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
     ],
     "skus": [
       {
-        "skuId": "db_permissions_acl",
-        "category": "db",
-        "publicName": "Permissions and Access Table",
-        "publicDescription": "File, folder, and role permission checks across shared workspaces",
-        "unit": "10k_rcu_eq",
-        "unitLabel": "10k ops",
-        "creditsPerUnit": 6.25,
-        "listUsdPerUnit": 0.00625,
-        "freeLocalAlternative": "Local machine filesystem permissions",
-        "optInDefaultOff": false
-      },
-      {
-        "skuId": "vault_storage",
-        "category": "vault",
-        "publicName": "Encrypted Vault Storage",
-        "publicDescription": "Versioned encrypted workspace files stored in HQ Cloud",
-        "unit": "gb_month",
-        "unitLabel": "GB-month",
-        "creditsPerUnit": 115,
-        "creditsPerHour": 0.1575,
-        "listUsdPerUnit": 0.115,
-        "freeLocalAlternative": "Your local disk or private Git repository",
-        "optInDefaultOff": false
-      },
-      {
         "skuId": "compute_standard_4gb",
         "category": "compute",
         "publicName": "Cloud Machine, Standard (4 GB)",
         "publicDescription": "2 vCPU, 4 GB RAM for standard team bots and background workers",
         "unit": "box_month",
-        "unitLabel": "box-month (730h; 303.79 cr/hr)",
-        "creditsPerUnit": 221770,
-        "creditsPerHour": 303.79,
-        "listUsdPerUnit": 221.77,
+        "unitLabel": "box-month (730h; 273.97 cr/hr)",
+        "creditsPerUnit": 200000,
+        "creditsPerHour": 273.97,
+        "listUsdPerUnit": 200.0,
         "freeLocalAlternative": "Run locally or on your own Linux host",
+        "optInDefaultOff": true
+      },
+      {
+        "skuId": "meeting_capture_bot",
+        "category": "network",
+        "publicName": "Meeting Capture Bot (Opt-In)",
+        "publicDescription": "Automated call recording and transcript capture when invited",
+        "unit": "bot_hour",
+        "unitLabel": "bot-hour",
+        "creditsPerUnit": 1000,
+        "listUsdPerUnit": 1.0,
+        "freeLocalAlternative": "Upload local audio or paste transcripts directly",
         "optInDefaultOff": true
       }
     ],

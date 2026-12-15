@@ -1,6 +1,6 @@
 ---
 title: Billing and usage
-description: Prepaid rollover credits, the one-time $10 new-vault starter grant, the 16-SKU hourly rate book, auto-reload caps, the -$100 negative balance buffer, and free local options.
+description: Prepaid rollover credits, the one-time 10K starter grant, published Add-Ons, Metered Variable Services, auto-reload caps, the -$100 negative balance buffer, and free local options.
 sidebar:
   order: 10
 ---
@@ -8,9 +8,9 @@ sidebar:
 HQ is free locally forever. In HQ Cloud, there are no seat fees, no monthly retainers, and no free trials. You pay only for the real infrastructure your workspace runs, drawn down hourly from prepaid rollover credits.
 
 - **Zero per-seat fees:** Invite every teammate, contractor, and bot in your company for `$0` per seat.
-- **One-time `$10` starter grant per new vault:** Every new cloud vault starts with a one-time `$10` (`10,000` credits) starter grant that never expires and rolls over indefinitely. There are no recurring monthly free credits.
-- **Rollover credit packs:** Buy prepaid packs from `$25` to `$5,000` (`1,000` credits = `$1.00` list, with volume discounts up to `20%` off). Purchased credits never expire.
-- **Hourly metering across 16 transparent meters:** Every meter pairs with a free local alternative, including five itemized database tables.
+- **One-time 10K starter credits (`$10`) per new vault:** Every new cloud vault starts with a one-time 10K starter credit grant (`$10`) that rolls over month to month and expires 12 months from grant. There are no recurring monthly free credits.
+- **Rollover credit packs:** Buy prepaid packs from `25K` (`$25`) up to `5M` (`$5,000` of credits for `$4,000`, `20%` off; `1,000` credits = `$1.00` list). All credits (purchased packs, 10K starter grants, admin grants, and converted migration balances) roll over month to month and expire 12 months from purchase or grant.
+- **Published Add-Ons + Metered Variable Services:** Opt-in **Add-Ons** (Cloud Bots and Outposts, Meeting Capture, Hosted AI, custom deploy domains) have simple published rates, while **Metered Variable Services** (Workspace and Sync cloud infrastructure) draw dynamically from your credits based on usage. Every cloud service pairs with a free local alternative.
 
 Existing paying workspaces move through Option A conversion (`100%` of your current paid cycle converted to rollover credits plus a `20%` bonus, retiring flat plans and monthly retainers). See [Moving to prepaid rollover credits](/hq/products/hq-pro/moving-to-usage-pricing/) for transition details. Current machine-readable rates live in the [Pricing API](/hq/products/hq-pro/pricing-api/) and on the [pricing page](https://www.hqforwork.com/pricing).
 
@@ -18,88 +18,74 @@ To run HQ on your own machines with no HQ account and no cloud billing, see [Use
 
 ## New-vault starter grant and rollover credit packs
 
-Every new cloud vault receives a **one-time `$10` (`10,000` credits) starter grant**. Starter credits never expire and carry forward indefinitely until used. There is no recurring monthly free grant.
+Every new cloud vault receives a **one-time 10K starter credit grant (`$10`)**. Starter credits roll over month to month and expire 12 months from grant. There is no recurring monthly free grant.
 
-No payment card is required to sign in, run HQ locally, deploy static sites, or use Direct Messages (DMs). When you use cloud infrastructure, credits burn in order:
+No payment card is required to sign in, run HQ locally, deploy static sites, or use Direct Messages (DMs). When you use cloud services, credits burn oldest-expiring first (FIFO):
 
-1. Any expiring promotional credits (if present) burn first.
-2. Your one-time `$10` (`10,000` credits) new-vault starter grant burns before paid packs.
-3. Purchased rollover credit packs burn oldest first and never expire.
+1. Credits with the earliest expiration date burn first.
+2. When expiration dates match, one-time 10K (`$10`) starter grants and promotional grants burn ahead of purchased credit packs.
+3. All credits (purchased packs, 10K starter grants, converted migration balances, and admin grants) roll over month to month and expire 12 months from purchase or grant.
 
 ### Credit pack ladder
 
-List pricing is `1,000` credits per `$1.00`. Larger packs include built-in volume discounts up to `20%` off, and every purchased credit rolls over indefinitely with no expiration date.
+List pricing is `1,000` credits per `$1.00`. Larger packs include built-in volume discounts up to `20%` off, and all credits (purchased packs, 10K starter grants, and admin grants) roll over month to month and expire 12 months from purchase or grant.
 
 | Pack | Face value | Credits granted | Volume discount | Price | Effective rate per 1k credits | Expiration |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Starter Pack** | $25 | 25,000 | 0% | $25 | $1.00 | Never expires |
-| **Team Pack** | $100 | 100,000 | 0% | $100 | $1.00 | Never expires |
-| **Growth Pack** | $500 | 500,000 | 5% | $475 | $0.95 | Never expires |
-| **Business Pack** | $1,000 | 1,000,000 | 10% | $900 | $0.90 | Never expires |
-| **Scale Pack** | $2,500 | 2,500,000 | 15% | $2,125 | $0.85 | Never expires |
-| **Enterprise Pack** | $5,000 | 5,000,000 | 20% | $4,000 | $0.80 | Never expires |
+| **Starter Pack** | $25 | 25,000 | 0% | $25 | $1.00 | 12 months from purchase |
+| **Team Pack** | $100 | 100,000 | 0% | $100 | $1.00 | 12 months from purchase |
+| **Growth Pack** | $500 | 500,000 | 5% | $475 | $0.95 | 12 months from purchase |
+| **Business Pack** | $1,000 | 1,000,000 | 10% | $900 | $0.90 | 12 months from purchase |
+| **Scale Pack** | $2,500 | 2,500,000 | 15% | $2,125 | $0.85 | 12 months from purchase |
+| **Enterprise Pack** | $5,000 | 5,000,000 | 20% | $4,000 | $0.80 | 12 months from purchase |
 
 ### Existing trials
 
 New signups do not receive a trial. Any account that already had an active legacy trial before new-signup trials ended keeps that trial until its scheduled end date, then transitions onto standard prepaid credits.
 
-## 16-SKU hourly rate book
+## Published Add-Ons and Metered Variable Services
 
-All cloud usage settles every UTC hour against 16 plain-English infrastructure meters, followed by a daily finalized statement in Billing.
+All HQ Cloud usage settles hourly from your prepaid credit balance, followed by a daily statement in Billing. Every cloud feature has a `$0` local alternative so your team can move any workload back to your own machines anytime.
 
-- **Continuous resources use a standard `730`-hour month** (`365 * 24 / 12`), with exact sub-credit carry so 730 hours equals the exact monthly list rate with zero rounding drift across 28-, 30-, or 31-day months.
-- **Event resources bill hourly** on exact operations, gigabytes, tokens, or bot minutes consumed in that hour.
-- **Every meter has a free local alternative** so your team can move any workload back to your own machines at any time.
+### Published Add-Ons (opt-in, off by default)
 
-### Databases (5 itemized tables)
+#### Cloud Bots and Outposts
 
-Your daily statement expands **Databases** into five separate tables so you can see exactly which workloads drive spend. All five tables bill at **`6.25` credits (`$0.00625`) per `10,000` operations**.
+Cloud Bots and Outposts run hosted Fleet Agents and company Outposts on dedicated isolated Linux hosts. They are **opt-in and off by default**, bill hourly only while running (730-hour standard month), and bill `0` credits per hour while stopped or hibernated.
 
-| Meter | What it runs | Rate (credits and USD) | Free local alternative |
-| --- | --- | --- | --- |
-| **Permissions and Access Table** | File, folder, and role permission checks across shared workspaces | 6.25 cr ($0.00625) / 10k ops | Local machine filesystem permissions |
-| **Search Index Table** | Hosted full-text and semantic index across synced files | 6.25 cr ($0.00625) / 10k ops | Local search index (`hq search` / `qmd`) |
-| **Sync and Audit Ledger Table** | File sync checkpoints, version manifests, and deletion history | 6.25 cr ($0.00625) / 10k ops | Local Git history and folder snapshots |
-| **Workspace Directory Table** | Members, projects, company records, and real-time workspace mesh | 6.25 cr ($0.00625) / 10k ops | Local project files and workspace config |
-| **Activity and Usage Table** | Workspace analytics, hourly balance checks, and daily audit rollups | 6.25 cr ($0.00625) / 10k ops | Local session logs on your machine |
+| Size | Capacity | Hourly rate | Monthly equivalent (730h) | Free local alternative |
+| --- | --- | ---: | ---: | --- |
+| **Personal (2 GB)** | 1 vCPU, 2 GB RAM | 136.99 cr / hr | 100K cr ($100) / mo | Run locally on your own laptop |
+| **Standard (4 GB)** | 2 vCPU, 4 GB RAM | 273.97 cr / hr | 200K cr ($200) / mo | Run locally or on your own Linux host |
+| **Power (8 GB)** | 2 vCPU, 8 GB RAM | 547.95 cr / hr | 400K cr ($400) / mo | Run on your own self-hosted server |
+| **Dev (16 GB)** | 4 vCPU, 16 GB RAM | 1,095.89 cr / hr | 800K cr ($800) / mo | Run on your own dedicated hardware |
 
-### Vault and security (3 continuous meters, 730h standard)
+Provisioning a hosted Cloud Machine requires a payment card on file or a funded credit balance. Self-run (external) bots carry `$0` machine cost. See [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/) for resizing and lifecycle rules.
 
-| Meter | Hourly rate | Monthly rate (730h) | Free local alternative |
-| --- | --- | --- | --- |
-| **Encrypted Vault Storage** | 0.1575 cr / GB-hr | 115 cr ($0.115) / GB-mo | Your local disk or private Git repository |
-| **Isolated Vault Encryption Key** | 6.8493 cr / vault-hr | 5,000 cr ($5.00) / vault-mo (`$0` while lazy before cloud sync writes) | Local disk encryption on your machine |
-| **Encrypted Secrets Store** | 0.5233 cr / secret-hr | 382 cr ($0.382) / secret-mo | Local environment variables or OS keychain |
+#### Meeting Capture, Hosted AI, and Deploy Domains
 
-An uninitialized (lazy) vault with no cloud writes incurs `$0` for its encryption key until you actively sync files or store cloud secrets.
-
-### Cloud machines (4 opt-in compute meters, 730h standard)
-
-Cloud Machines run hosted Fleet Agents and Outposts on dedicated isolated Linux hosts. They are **opt-in and off by default**. Machines bill only for active running hours; stopped or paused machines bill `0` credits per hour.
-
-| Meter | Capacity | Hourly rate | Monthly equivalent (730h) | Free local alternative |
+| Add-On | Default | Published rate | What it covers | Free local alternative |
 | --- | --- | --- | --- | --- |
-| **Cloud Machine, Personal (2 GB)** | 1 vCPU, 2 GB RAM | 176.75 cr / hr ($0.177) | 129,030 cr ($129.03) / mo | Run locally on your own laptop |
-| **Cloud Machine, Standard (4 GB)** | 2 vCPU, 4 GB RAM | 303.79 cr / hr ($0.304) | 221,770 cr ($221.77) / mo | Run locally or on your own Linux host |
-| **Cloud Machine, Pro (8 GB)** | 2 vCPU, 8 GB RAM | 499.07 cr / hr ($0.499) | 364,320 cr ($364.32) / mo | Run on your own self-hosted server |
-| **Cloud Machine, Power (16 GB)** | 4 vCPU, 16 GB RAM | 949.25 cr / hr ($0.949) | 692,950 cr ($692.95) / mo | Run on your own dedicated hardware |
+| **Meeting Capture Bot** | Off by default | 1,000 cr ($1.00) / bot-hr | Automated call recording and transcript capture when invited | Upload local audio or paste transcripts directly |
+| **Hosted AI (Opt-In)** | Off by default | Drawn from credits per token | Optional HQ-routed AI models and embeddings when turned on | Bring your own AI provider keys (`$0` from HQ) |
+| **Custom Deploy Domains** | Off by default | `$20` / mo per hostname or `$500` / mo company-wide | Point custom domains at published HQ Deploy pages | Standard `hq.work` deploys stay free |
 
-Provisioning a Cloud Machine requires a payment card on file or a funded credit balance. Self-run (external) bots carry `$0` machine cost. See [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/) for resizing and lifecycle rules.
+### Metered Variable Services (Workspace and Sync)
 
-### Network, relay, and opt-in services (4 event meters)
+Core Workspace and Sync cloud infrastructure draws dynamically from your prepaid credit balance based on actual workspace demand, with full spend protection through your **Monthly Cap** and **Auto-Refill**:
 
-| Meter | Default | Rate (credits and USD) | What it covers | Free local alternative |
-| --- | --- | --- | --- | --- |
-| **Vault Sync Transfer** | Active when syncing | 425 cr ($0.425) / GB | Outbound encrypted file downloads synced to teammates and cloud bots | Local LAN or private Git sync |
-| **API and Real-Time Relay** | Active on cloud | 6.25 cr ($0.00625) / 10k DCU | Authenticated workspace API calls, webhooks, and live relay messages | Local CLI and direct local MCP tools |
-| **Managed AI Pass-Through (Opt-In)** | Off by default | 15.8 cr ($0.0158) / 1k tokens | Optional HQ-routed AI models and embeddings when turned on | Bring your own AI provider keys (`$0` from HQ) |
-| **Meeting Capture Bot (Opt-In)** | Off by default | 2,500 cr ($2.50) / bot-hr (41.67 cr / min) | Automated call recording and transcript capture when invited | Upload local audio or paste transcripts directly |
+- **Encrypted Vault Storage and Encryption:** Versioned encrypted company and personal files in HQ Cloud plus dedicated vault encryption (`$0` while local or lazy before cloud writes). Free local alternative: local disk or private Git.
+- **Vault Sync Transfer:** Encrypted file changes synced to teammates and cloud bots. Free local alternative: local LAN or private Git sync.
+- **Cloud Databases and Search:** Permissions, workspace directory, sync checkpoints, audit ledger, and optional hosted smart search. Free local alternative: local files, Git history, and local search (`hq search` / `qmd`).
+- **API, Real-Time Relay, and Encrypted Secrets:** Authenticated workspace API calls, webhooks, live relay messages, and shared encrypted secrets. Free local alternative: local CLI, direct local MCP tools, and OS keychain.
+
+Credit consumption rates for Metered Variable Services reflect dynamic infrastructure and service demand and may adjust over time while your spend stays bounded by your credit balance and monthly cap.
 
 ## Auto-reload, spending caps, and spike protection
 
 You stay in full control of what your card can be charged each month:
 
-- **One-click consent confirmation:** Auto-reload never charges a saved card until a company owner or admin opens Billing, chooses a reload pack (`$25` to `$5,000`), sets a spending ceiling, and confirms with one click. Company owners and admins can buy rollover credit packs and configure auto-reload; company members have read-only access to the balance and usage breakdown.
+- **One-click consent confirmation:** Auto-reload never charges a saved card until a company owner or admin opens Billing, chooses a reload pack (`25K/$25` up to `$5,000` of credits for `$4,000`), sets a spending ceiling, and confirms with one click. Company owners and admins can buy rollover credit packs and configure auto-reload; company members have read-only access to the balance and usage breakdown.
 - **Monthly hard cap or no monthly cap:** Choose a monthly hard cap (`$100` default, `$25` minimum, adjustable at any time) or explicitly select **No monthly cap** if you want reloads to continue uninterrupted. Auto-reload never exceeds your selected monthly cap.
 - **No mid-workday spike holds:** HQ never freezes your workspace in the middle of a launch or migration because usage spiked. Activity above 3x your normal pace continues debiting up to your monthly cap and sends an admin alert within 60 minutes.
 - **Fast bug refunds:** If an HQ software bug ever causes unexpected sync, database, or compute usage, HQ refunds those credits back to your balance as rollover credits promptly.
@@ -133,13 +119,13 @@ Optional deploy add-ons require a payment method on file and a company admin or 
 
 - **Per-app custom hostname:** `$20` a month per hostname.
 - **Custom base domain:** `$500` a month per company, covering every deployed app under your own apex domain.
-- **Secrets read by a deployed app:** Metered under the Encrypted Secrets Store rate above.
+- **Secrets read by a deployed app:** Covered dynamically under Metered Variable Services (Workspace and Sync) above.
 
 See [Custom Deploy Domains](/hq/products/hq-deploy/custom-domains/) for DNS setup.
 
 ## Controlling sync and checking usage
 
-Open the **Billing** page in HQ Console or HQ Desktop to view your live credit balance, hourly burn today, expandable 5-table Database breakdown, daily itemized statements, and auto-reload cap settings.
+Open the **Billing** page in HQ Console or HQ Desktop to view your live credit balance, hourly burn today, usage breakdown across Add-Ons and Workspace and Sync, daily statements, and auto-reload cap settings.
 
 To reduce cloud sync usage on a computer:
 
