@@ -28,10 +28,10 @@ The JSON body includes:
   - `creditConsumptionOrder`: `"fifo_expiring_then_starter_then_oldest_rollover"` (oldest-expiring credits burn first)
   - `zeroBalanceBehavior`: `"pause_cloud_keep_local"`
   - `packs[]`: all 6 rollover credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityMonths: 12`, `validityDays: 365`, and `consumptionOrder: "fifo"`
-  - `categories[]`: 6 customer-facing usage categories covering Published Add-Ons (`Cloud Bots`, `Meetings`, `Hosted AI`) and behind-the-curtain Metered Variable Services (`Team Sync & Activity`, `Cloud Storage`, `Workspace Security`)
-  - `skus[]`: 6 Published Add-On headline SKUs (4 Cloud Machine tiers at `$100/$200/$400/$800/mo`, `meeting_capture_bot` at `$2.00/bot-hour`, and opt-in `managed_ai_passthrough`). Internal workspace/sync infrastructure micro-SKU weights stay behind the curtain.
+  - `categories[]`: 6 customer-facing usage categories covering Published Add-Ons (`Cloud Bots`, `Meetings`, `Hosted AI`) and dynamic Metered Variable Services (`Team Sync & Activity`, `Cloud Storage`, `Workspace Security`)
+  - `skus[]`: 6 Published Add-On headline SKUs (4 Cloud Machine tiers at `$100/$200/$400/$800/mo`, `meeting_capture_bot` at `$1.00/bot-hour`, and opt-in `managed_ai_passthrough`). Core workspace and sync infrastructure services are metered dynamically in credits.
 - `signup`: `options[]` for new accounts and `selfHosted` linking to [Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/)
-- `usage`, `agentRungs`, and `addOns`: aligned to the same `$100/$200/$400/$800/mo` box ladder, `$2.00/bot-hour` meeting capture rate, `includedUsd: 0`, and `usage.trial.newSignups: false`:
+- `usage`, `agentRungs`, and `addOns`: aligned to the same `$100/$200/$400/$800/mo` box ladder, `$1.00/bot-hour` meeting capture rate, `includedUsd: 0`, and `usage.trial.newSignups: false`:
   - `usage.domains`: custom hostname (`standardUsd: 20`) and custom base domain (`premiumUsd: 500`) add-on prices, plus `usage.domains.purchase` (`basis`, flat yearly registration fee, `renewal: "yearly"`, `chargedBeforeRenewal: true`; domain purchases are final)
 - `billingRules`: machine-readable summary of billing rules
 
@@ -41,6 +41,7 @@ Every number is generated directly from the live billing rate book, so API respo
 
 - **Grandfathered pre-Dec-21 Power/Dev rates:** Personal (`$100/mo`) and Standard (`$200/mo`) rates are live immediately. Workspaces that already had running **Power (8 GB)** (`compute_pro_8gb`) or **Dev (16 GB)** (`compute_power_16gb`) boxes before December 21, 2026 remain on the pre-Dec-21 rate book (`hq-infra-rate-book.v2.1@2026-12-15`) during their advance-notice window and transition to `$400/mo` and `$800/mo` on **December 21, 2026 at `00:00 UTC`**.
 - **12-month credit expiry rollout:** `creditValidityMonths: 12` and `starterCreditsValidityMonths: 12` publish the 12-month credit validity policy; automated lot expiry enforcement activates once the rollout flag (`PREPAID_CREDIT_EXPIRY_EFFECTIVE_FROM`) is enabled following customer advance notice.
+- **Meeting Capture rate schedule:** Meeting Capture currently bills at `$1.00/bot-hour` (`1,000` credits/hr); the `$2.00/bot-hour` (`2,000` credits/hr) rate applies only after an announced effective date.
 
 ## Example (`prepaid` payload)
 
@@ -187,7 +188,7 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
       {
         "id": "meetings",
         "name": "Meetings",
-        "description": "Optional meeting capture bot billed at $2.00 per bot-hour (2,000 credits/hr)."
+        "description": "Optional meeting capture bot billed at $1.00 per bot-hour (1,000 credits/hr)."
       },
       {
         "id": "hosted_ai",
@@ -216,8 +217,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "publicDescription": "Optional call recording and transcript capture bot, off by default",
         "unit": "bot_hour",
         "unitLabel": "bot-hour",
-        "creditsPerUnit": 2000,
-        "listUsdPerUnit": 2.0,
+        "creditsPerUnit": 1000,
+        "listUsdPerUnit": 1.0,
         "freeLocalAlternative": "Upload local audio or paste notes ($0)",
         "optInDefaultOff": true
       }
