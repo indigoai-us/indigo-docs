@@ -37,6 +37,11 @@ The JSON body includes:
 
 Every number is generated directly from the live billing rate book, so API responses match what HQ debits.
 
+### Rollout timing notes
+
+- **Grandfathered pre-Dec-21 Power/Dev rates:** Personal (`$100/mo`) and Standard (`$200/mo`) rates are live immediately. Workspaces that already had running **Power (8 GB)** (`compute_pro_8gb`) or **Dev (16 GB)** (`compute_power_16gb`) boxes before December 21, 2026 remain on the pre-Dec-21 rate book (`hq-infra-rate-book.v2.1@2026-12-15`) during their advance-notice window and transition to `$400/mo` and `$800/mo` on **December 21, 2026 at `00:00 UTC`**.
+- **12-month credit expiry rollout:** `creditValidityMonths: 12` and `starterCreditsValidityMonths: 12` publish the 12-month credit validity policy; automated lot expiry enforcement activates once the rollout flag (`PREPAID_CREDIT_EXPIRY_EFFECTIVE_FROM`) is enabled following customer advance notice.
+
 ## Example (`prepaid` payload)
 
 Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
