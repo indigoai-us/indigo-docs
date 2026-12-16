@@ -15,19 +15,20 @@ The JSON body includes:
 - `currency` (`usd`) and `interval` (`month`)
 - `prepaid` (schema version `hq-prepaid-pricing.v2`):
   - `schemaVersion`: `"hq-prepaid-pricing.v2"`
-  - `rateBookVersion`: active rate-book version string
+  - `rateBookVersion`: active pricing version identifier
   - `currency`: `"USD"`, `creditsPerUsd`: `1000`, `seatPriceUsd`: `0`
   - `starterCreditsPerVault`: `10000` (`$10` one-time starter grant per new vault)
   - `starterCreditsPerVaultUsd`: `10`
-  - `starterCreditsNeverExpire`: `false`
-  - `starterCreditsValidityMonths`: `12`
-  - `creditValidityMonths`: `12` (credits roll over month to month and expire 12 months from purchase or grant)
+  - `creditExpiryActive`: `false` while credit expiry is inactive
+  - `starterCreditsNeverExpire`: `true` while credit expiry is inactive
+  - `starterCreditsValidityMonths`: `null` while credit expiry is inactive
+  - `creditValidityMonths`: `null` while credit expiry is inactive (credits roll over month to month and do not expire until an announced effective date)
   - `monthlyIncludedCredits`: `0` and `monthlyIncludedUsd`: `0` (no recurring monthly free grant)
   - `monthlyIncludedExpiresAtCycleEnd`: `true`
   - `packCreditsRollover`: `true`
   - `creditConsumptionOrder`: `"fifo_expiring_then_starter_then_oldest_rollover"` (oldest-expiring credits burn first)
   - `zeroBalanceBehavior`: `"pause_cloud_keep_local"`
-  - `packs[]`: all 6 rollover credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityMonths: 12`, `validityDays: 365`, and `consumptionOrder: "fifo"`
+  - `packs[]`: all 6 rollover credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityMonths: null`, `validityDays: null`, and `consumptionOrder: "fifo"`
   - `categories[]`: 6 customer-facing usage categories covering Published Add-Ons (`Cloud Bots`, `Meetings`, `Hosted AI`) and dynamic Metered Variable Services (`Team Sync & Activity`, `Cloud Storage`, `Workspace Security`)
   - `skus[]`: 6 Published Add-On headline SKUs (4 Cloud Machine tiers at `$100/$200/$400/$800/mo`, `meeting_capture_bot` at `$1.00/bot-hour`, and opt-in `managed_ai_passthrough`). Core workspace and sync infrastructure services are metered dynamically in credits.
 - `signup`: `options[]` for new accounts and `selfHosted` linking to [Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/)
@@ -39,8 +40,8 @@ Every number is generated directly from the live billing rate book, so API respo
 
 ### Rollout timing notes
 
-- **Grandfathered pre-Dec-21 Power/Dev rates:** Personal (`$100/mo`) and Standard (`$200/mo`) rates are live immediately. Workspaces that already had running **Power (8 GB)** (`compute_pro_8gb`) or **Dev (16 GB)** (`compute_power_16gb`) boxes before December 21, 2026 remain on the pre-Dec-21 rate book (`hq-infra-rate-book.v2.1@2026-12-15`) during their advance-notice window and transition to `$400/mo` and `$800/mo` on **December 21, 2026 at `00:00 UTC`**.
-- **12-month credit expiry rollout:** `creditValidityMonths: 12` and `starterCreditsValidityMonths: 12` publish the 12-month credit validity policy; automated lot expiry enforcement activates once the rollout flag (`PREPAID_CREDIT_EXPIRY_EFFECTIVE_FROM`) is enabled following customer advance notice.
+- **Grandfathered pre-Dec-21 Power/Dev rates:** Personal (`$100/mo`) and Standard (`$200/mo`) rates are live immediately. Workspaces that already had running **Power (8 GB)** (`compute_pro_8gb`) or **Dev (16 GB)** (`compute_power_16gb`) boxes before December 21, 2026 keep their prior rates during their advance-notice window and transition to `$400/mo` and `$800/mo` on **December 21, 2026 at `00:00 UTC`**.
+- **Credit expiry:** Credit expiry is not currently active; credits do not expire until an announced effective date. While inactive, `creditExpiryActive` is `false`, `starterCreditsNeverExpire` is `true`, and `creditValidityMonths`, `starterCreditsValidityMonths`, and per-pack validity fields are `null`.
 - **Meeting Capture rate schedule:** Meeting Capture currently bills at `$1.00/bot-hour` (`1,000` credits/hr); the `$2.00/bot-hour` (`2,000` credits/hr) rate applies only after an announced effective date.
 
 ## Example (`prepaid` payload)
@@ -51,15 +52,16 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
 {
   "prepaid": {
     "schemaVersion": "hq-prepaid-pricing.v2",
-    "rateBookVersion": "hq-infra-rate-book.v2.2@2026-12-21",
+    "rateBookVersion": "<active-version>",
     "currency": "USD",
     "creditsPerUsd": 1000,
     "seatPriceUsd": 0,
     "starterCreditsPerVault": 10000,
     "starterCreditsPerVaultUsd": 10,
-    "starterCreditsNeverExpire": false,
-    "starterCreditsValidityMonths": 12,
-    "creditValidityMonths": 12,
+    "creditExpiryActive": false,
+    "starterCreditsNeverExpire": true,
+    "starterCreditsValidityMonths": null,
+    "creditValidityMonths": null,
     "monthlyIncludedCredits": 0,
     "monthlyIncludedUsd": 0,
     "monthlyIncludedExpiresAtCycleEnd": true,
@@ -79,8 +81,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 1,
         "effectiveCentsPer1k": 100,
         "rollover": true,
-        "validityMonths": 12,
-        "validityDays": 365,
+        "validityMonths": null,
+        "validityDays": null,
         "consumptionOrder": "fifo"
       },
       {
@@ -95,8 +97,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 1,
         "effectiveCentsPer1k": 100,
         "rollover": true,
-        "validityMonths": 12,
-        "validityDays": 365,
+        "validityMonths": null,
+        "validityDays": null,
         "consumptionOrder": "fifo"
       },
       {
@@ -111,8 +113,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 0.95,
         "effectiveCentsPer1k": 95,
         "rollover": true,
-        "validityMonths": 12,
-        "validityDays": 365,
+        "validityMonths": null,
+        "validityDays": null,
         "consumptionOrder": "fifo"
       },
       {
@@ -127,8 +129,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 0.9,
         "effectiveCentsPer1k": 90,
         "rollover": true,
-        "validityMonths": 12,
-        "validityDays": 365,
+        "validityMonths": null,
+        "validityDays": null,
         "consumptionOrder": "fifo"
       },
       {
@@ -143,8 +145,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 0.85,
         "effectiveCentsPer1k": 85,
         "rollover": true,
-        "validityMonths": 12,
-        "validityDays": 365,
+        "validityMonths": null,
+        "validityDays": null,
         "consumptionOrder": "fifo"
       },
       {
@@ -159,8 +161,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 0.8,
         "effectiveCentsPer1k": 80,
         "rollover": true,
-        "validityMonths": 12,
-        "validityDays": 365,
+        "validityMonths": null,
+        "validityDays": null,
         "consumptionOrder": "fifo"
       }
     ],
