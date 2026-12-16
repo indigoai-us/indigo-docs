@@ -141,7 +141,7 @@ What happens when a vault's sync is off:
   syncing.
 - Syncs from this computer stop adding sync transfer or database activity. Turning sync off does
   not stop all held-resource metering for an active cloud vault:
-  - Files already stored in HQ Cloud and an initialized cloud vault's encryption key continue metering under Workspace and Sync (`$0` while lazy before cloud writes).
+  - Files already stored in HQ Cloud and an initialized cloud vault's encryption key continue metering under `Cloud Storage` and `Workspace Security` (`$0` while lazy before cloud writes).
   - Teammates who still sync that vault keep adding usage.
 
   See [Billing and usage](/hq/products/hq-pro/billing-and-usage/) for how
@@ -183,8 +183,9 @@ These features use the HQ cloud and need an HQ sign-in.
 When you turn the cloud on, every new cloud vault receives a one-time 10K
 starter credit grant ($10) that rolls over month to month and expires 12 months
 from grant (with no recurring monthly free credits). Cloud usage settles hourly
-across Published Add-Ons (Cloud Bots, Meeting Capture, opt-in Hosted AI) and
-Metered Variable Services (Workspace and Sync), deploys and DMs stay free, and
+across Published Add-Ons (Cloud Bots, Meeting Capture at `$2.00/hr`, opt-in
+Hosted AI) and Metered Variable Services (`Team Sync & Activity`, `Cloud Storage`,
+and `Workspace Security`), deploys and DMs stay free, and
 no card is needed until your starter grant runs low or you launch a cloud
 machine. See [Billing and usage](/hq/products/hq-pro/billing-and-usage/).
 

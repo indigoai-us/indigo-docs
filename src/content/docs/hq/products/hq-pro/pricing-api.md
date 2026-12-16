@@ -1,6 +1,6 @@
 ---
 title: Pricing API
-description: The public GET /v1/pricing endpoint returning the HQ prepaid rollover credits rate book, 16 hourly infrastructure meters, credit packs, and signup options.
+description: The public GET /v1/pricing endpoint returning HQ's prepaid rollover credit packs, Published Add-Ons, Metered Variable Services categories, and signup options.
 sidebar:
   order: 9
 ---
@@ -19,22 +19,23 @@ The JSON body includes:
   - `currency`: `"USD"`, `creditsPerUsd`: `1000`, `seatPriceUsd`: `0`
   - `starterCreditsPerVault`: `10000` (`$10` one-time starter grant per new vault)
   - `starterCreditsPerVaultUsd`: `10`
-  - `starterCreditsNeverExpire`: `true`
+  - `starterCreditsNeverExpire`: `false`
+  - `starterCreditsValidityMonths`: `12`
+  - `creditValidityMonths`: `12` (credits roll over month to month and expire 12 months from purchase or grant)
   - `monthlyIncludedCredits`: `0` and `monthlyIncludedUsd`: `0` (no recurring monthly free grant)
   - `monthlyIncludedExpiresAtCycleEnd`: `true`
   - `packCreditsRollover`: `true`
-  - `creditConsumptionOrder`: `"fifo_expiring_then_starter_then_oldest_rollover"` (starter credits burn before paid rollover packs)
+  - `creditConsumptionOrder`: `"fifo_expiring_then_starter_then_oldest_rollover"` (oldest-expiring credits burn first)
   - `zeroBalanceBehavior`: `"pause_cloud_keep_local"`
-  - `packs[]`: all 6 rollover credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityDays: null`, and `consumptionOrder: "fifo"`
-  - `skus[]`: all 16 customer-safe hourly infrastructure meters across `db`, `vault`, `compute`, and `network`, each with `skuId`, `category`, `publicName`, `publicDescription`, `unit`, `unitLabel`, `creditsPerUnit`, `listUsdPerUnit`, `creditsPerHour` (for `730`-hour continuous meters), `freeLocalAlternative`, and `optInDefaultOff`
-  - `databases`: `{ expandable: true, tableCount: 5, tables: [...] }` exposing the five itemized database table meters (`db_permissions_acl`, `db_search_index`, `db_sync_audit`, `db_workspace_directory`, `db_activity_usage`)
+  - `packs[]`: all 6 rollover credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityMonths: 12`, `validityDays: 365`, and `consumptionOrder: "fifo"`
+  - `categories[]`: 6 customer-facing usage categories covering Published Add-Ons (`Cloud Bots`, `Meetings`, `Hosted AI`) and behind-the-curtain Metered Variable Services (`Team Sync & Activity`, `Cloud Storage`, `Workspace Security`)
+  - `skus[]`: 6 Published Add-On headline SKUs (4 Cloud Machine tiers at `$100/$200/$400/$800/mo`, `meeting_capture_bot` at `$2.00/bot-hour`, and opt-in `managed_ai_passthrough`). Internal workspace/sync infrastructure micro-SKU weights stay behind the curtain.
 - `signup`: `options[]` for new accounts and `selfHosted` linking to [Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/)
-- `usage` and `plans[]`: backward-compatible catalog metadata retained for older clients during rollout:
-  - `usage.trial.newSignups: false` confirms new signups do not receive a free trial
-  - `usage.domains`: custom hostname (`standardUsd: 20`) and custom base domain (`premiumUsd: 500`) add-on prices, plus `usage.domains.purchase` (`basis`, flat yearly registration fee, `renewal: "yearly"`, `chargedBeforeRenewal: true`; domain purchases are final, as stated in `billingRules` under `domain-purchase`)
-- `billingRules`: machine-readable summary of billing rules including final domain purchases (`"Purchases are final."`)
+- `usage`, `agentRungs`, and `addOns`: aligned to the same `$100/$200/$400/$800/mo` box ladder, `$2.00/bot-hour` meeting capture rate, `includedUsd: 0`, and `usage.trial.newSignups: false`:
+  - `usage.domains`: custom hostname (`standardUsd: 20`) and custom base domain (`premiumUsd: 500`) add-on prices, plus `usage.domains.purchase` (`basis`, flat yearly registration fee, `renewal: "yearly"`, `chargedBeforeRenewal: true`; domain purchases are final)
+- `billingRules`: machine-readable summary of billing rules
 
-Every number is generated directly from the live billing rate book, so API responses match what HQ debits. New fields are added without breaking existing keys.
+Every number is generated directly from the live billing rate book, so API responses match what HQ debits.
 
 ## Example (`prepaid` payload)
 
@@ -44,13 +45,15 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
 {
   "prepaid": {
     "schemaVersion": "hq-prepaid-pricing.v2",
-    "rateBookVersion": "hq-infra-rate-book.v2@2027-01-01",
+    "rateBookVersion": "hq-infra-rate-book.v2.2@2026-12-21",
     "currency": "USD",
     "creditsPerUsd": 1000,
     "seatPriceUsd": 0,
     "starterCreditsPerVault": 10000,
     "starterCreditsPerVaultUsd": 10,
-    "starterCreditsNeverExpire": true,
+    "starterCreditsNeverExpire": false,
+    "starterCreditsValidityMonths": 12,
+    "creditValidityMonths": 12,
     "monthlyIncludedCredits": 0,
     "monthlyIncludedUsd": 0,
     "monthlyIncludedExpiresAtCycleEnd": true,
@@ -70,7 +73,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 1,
         "effectiveCentsPer1k": 100,
         "rollover": true,
-        "validityDays": null,
+        "validityMonths": 12,
+        "validityDays": 365,
         "consumptionOrder": "fifo"
       },
       {
@@ -85,7 +89,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 1,
         "effectiveCentsPer1k": 100,
         "rollover": true,
-        "validityDays": null,
+        "validityMonths": 12,
+        "validityDays": 365,
         "consumptionOrder": "fifo"
       },
       {
@@ -100,7 +105,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 0.95,
         "effectiveCentsPer1k": 95,
         "rollover": true,
-        "validityDays": null,
+        "validityMonths": 12,
+        "validityDays": 365,
         "consumptionOrder": "fifo"
       },
       {
@@ -115,7 +121,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 0.9,
         "effectiveCentsPer1k": 90,
         "rollover": true,
-        "validityDays": null,
+        "validityMonths": 12,
+        "validityDays": 365,
         "consumptionOrder": "fifo"
       },
       {
@@ -130,7 +137,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 0.85,
         "effectiveCentsPer1k": 85,
         "rollover": true,
-        "validityDays": null,
+        "validityMonths": 12,
+        "validityDays": 365,
         "consumptionOrder": "fifo"
       },
       {
@@ -145,8 +153,41 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "effectiveUsdPer1kCredits": 0.8,
         "effectiveCentsPer1k": 80,
         "rollover": true,
-        "validityDays": null,
+        "validityMonths": 12,
+        "validityDays": 365,
         "consumptionOrder": "fifo"
+      }
+    ],
+    "categories": [
+      {
+        "id": "cloud_bots",
+        "name": "Cloud Bots",
+        "description": "Dedicated cloud machines and outposts billed hourly from your credit balance."
+      },
+      {
+        "id": "team_sync_activity",
+        "name": "Team Sync & Activity",
+        "description": "File sync downloads, live workspace relay, directory lookups, activity history, and cloud search billed from credits as you use them. Local HQ stays free."
+      },
+      {
+        "id": "cloud_storage",
+        "name": "Cloud Storage",
+        "description": "Encrypted cloud vault file storage billed from credits as you use it. Local HQ stays free."
+      },
+      {
+        "id": "workspace_security",
+        "name": "Workspace Security",
+        "description": "Dedicated vault encryption keys, shared secrets, access permissions, and sync audit history billed from credits as you use them. Local HQ stays free."
+      },
+      {
+        "id": "meetings",
+        "name": "Meetings",
+        "description": "Optional meeting capture bot billed at $2.00 per bot-hour (2,000 credits/hr)."
+      },
+      {
+        "id": "hosted_ai",
+        "name": "Hosted AI",
+        "description": "Optional HQ-routed AI models and embeddings when turned on ($0 when using your own keys)."
       }
     ],
     "skus": [
@@ -154,32 +195,28 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
         "skuId": "compute_standard_4gb",
         "category": "compute",
         "publicName": "Cloud Machine, Standard (4 GB)",
-        "publicDescription": "2 vCPU, 4 GB RAM for standard team bots and background workers",
+        "publicDescription": "2 vCPU, 4 GB RAM for team bots, multi-user projects, and everyday automation",
         "unit": "box_month",
         "unitLabel": "box-month (730h; 273.97 cr/hr)",
         "creditsPerUnit": 200000,
         "creditsPerHour": 273.97,
         "listUsdPerUnit": 200.0,
-        "freeLocalAlternative": "Run locally or on your own Linux host",
+        "freeLocalAlternative": "Run locally or on your own Linux host ($0)",
         "optInDefaultOff": true
       },
       {
         "skuId": "meeting_capture_bot",
         "category": "network",
         "publicName": "Meeting Capture Bot (Opt-In)",
-        "publicDescription": "Automated call recording and transcript capture when invited",
+        "publicDescription": "Optional call recording and transcript capture bot, off by default",
         "unit": "bot_hour",
         "unitLabel": "bot-hour",
-        "creditsPerUnit": 1000,
-        "listUsdPerUnit": 1.0,
-        "freeLocalAlternative": "Upload local audio or paste transcripts directly",
+        "creditsPerUnit": 2000,
+        "listUsdPerUnit": 2.0,
+        "freeLocalAlternative": "Upload local audio or paste notes ($0)",
         "optInDefaultOff": true
       }
-    ],
-    "databases": {
-      "expandable": true,
-      "tableCount": 5
-    }
+    ]
   }
 }
 ```

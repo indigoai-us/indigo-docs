@@ -10,7 +10,7 @@ HQ is free locally forever. In HQ Cloud, there are no seat fees, no monthly reta
 - **Zero per-seat fees:** Invite every teammate, contractor, and bot in your company for `$0` per seat.
 - **One-time 10K starter credits (`$10`) per new vault:** Every new cloud vault starts with a one-time 10K starter credit grant (`$10`) that rolls over month to month and expires 12 months from grant. There are no recurring monthly free credits.
 - **Rollover credit packs:** Buy prepaid packs from `25K` (`$25`) up to `5M` (`$5,000` of credits for `$4,000`, `20%` off; `1,000` credits = `$1.00` list). All credits (purchased packs, 10K starter grants, admin grants, and converted migration balances) roll over month to month and expire 12 months from purchase or grant.
-- **Published Add-Ons + Metered Variable Services:** Opt-in **Add-Ons** (Cloud Bots and Outposts, Meeting Capture, Hosted AI, custom deploy domains) have simple published rates, while **Metered Variable Services** (Workspace and Sync cloud infrastructure) draw dynamically from your credits based on usage. Every cloud service pairs with a free local alternative.
+- **Published Add-Ons + Metered Variable Services:** Opt-in **Add-Ons** (Cloud Bots and Outposts, Meeting Capture at `$2.00/hr`, Hosted AI, custom deploy domains) have simple published rates, while **Metered Variable Services** (`Team Sync & Activity`, `Cloud Storage`, and `Workspace Security`) draw dynamically from your credits based on usage. Every cloud service pairs with a free local alternative.
 
 Existing paying workspaces move through Option A conversion (`100%` of your current paid cycle converted to rollover credits plus a `20%` bonus, retiring flat plans and monthly retainers). See [Moving to prepaid rollover credits](/hq/products/hq-pro/moving-to-usage-pricing/) for transition details. Current machine-readable rates live in the [Pricing API](/hq/products/hq-pro/pricing-api/) and on the [pricing page](https://www.hqforwork.com/pricing).
 
@@ -55,7 +55,7 @@ Cloud Bots and Outposts run hosted Fleet Agents and company Outposts on dedicate
 
 | Size | Capacity | Hourly rate | Monthly equivalent (730h) | Free local alternative |
 | --- | --- | ---: | ---: | --- |
-| **Personal (2 GB)** | 1 vCPU, 2 GB RAM | 136.99 cr / hr | 100K cr ($100) / mo | Run locally on your own laptop |
+| **Personal (2 GB)** | 2 vCPU, 2 GB RAM | 136.99 cr / hr | 100K cr ($100) / mo | Run locally on your own laptop |
 | **Standard (4 GB)** | 2 vCPU, 4 GB RAM | 273.97 cr / hr | 200K cr ($200) / mo | Run locally or on your own Linux host |
 | **Power (8 GB)** | 2 vCPU, 8 GB RAM | 547.95 cr / hr | 400K cr ($400) / mo | Run on your own self-hosted server |
 | **Dev (16 GB)** | 4 vCPU, 16 GB RAM | 1,095.89 cr / hr | 800K cr ($800) / mo | Run on your own dedicated hardware |
@@ -66,18 +66,17 @@ Provisioning a hosted Cloud Machine requires a payment card on file or a funded 
 
 | Add-On | Default | Published rate | What it covers | Free local alternative |
 | --- | --- | --- | --- | --- |
-| **Meeting Capture Bot** | Off by default | 1,000 cr ($1.00) / bot-hr | Automated call recording and transcript capture when invited | Upload local audio or paste transcripts directly |
+| **Meeting Capture Bot** | Off by default | 2,000 cr ($2.00) / bot-hr | Automated call recording and transcript capture when invited | Upload local audio or paste transcripts directly |
 | **Hosted AI (Opt-In)** | Off by default | Drawn from credits per token | Optional HQ-routed AI models and embeddings when turned on | Bring your own AI provider keys (`$0` from HQ) |
 | **Custom Deploy Domains** | Off by default | `$20` / mo per hostname or `$500` / mo company-wide | Point custom domains at published HQ Deploy pages | Standard `hq.work` deploys stay free |
 
-### Metered Variable Services (Workspace and Sync)
+### Metered Variable Services (behind the curtain)
 
-Core Workspace and Sync cloud infrastructure draws dynamically from your prepaid credit balance based on actual workspace demand, with full spend protection through your **Monthly Cap** and **Auto-Refill**:
+Core workspace and sync cloud usage draws dynamically from your prepaid credit balance across three simple, plain-English buckets, with full spend protection through your **Monthly Cap** and **Auto-Refill**:
 
-- **Encrypted Vault Storage and Encryption:** Versioned encrypted company and personal files in HQ Cloud plus dedicated vault encryption (`$0` while local or lazy before cloud writes). Free local alternative: local disk or private Git.
-- **Vault Sync Transfer:** Encrypted file changes synced to teammates and cloud bots. Free local alternative: local LAN or private Git sync.
-- **Cloud Databases and Search:** Permissions, workspace directory, sync checkpoints, audit ledger, and optional hosted smart search. Free local alternative: local files, Git history, and local search (`hq search` / `qmd`).
-- **API, Real-Time Relay, and Encrypted Secrets:** Authenticated workspace API calls, webhooks, live relay messages, and shared encrypted secrets. Free local alternative: local CLI, direct local MCP tools, and OS keychain.
+- **Team Sync & Activity:** File sync downloads, live workspace relay, directory lookups, activity history, and optional cloud search. Free local alternative: local HQ files, Git history, and local search (`hq search` / `qmd`).
+- **Cloud Storage:** Encrypted company and personal files, versions, and shared assets in HQ Cloud. Free local alternative: local disk or private Git.
+- **Workspace Security:** Dedicated vault encryption keys (`$0` while local or lazy before cloud writes), shared encrypted secrets, access permissions, and sync audit history. Free local alternative: local disk encryption and OS keychain.
 
 Credit consumption rates for Metered Variable Services reflect dynamic infrastructure and service demand and may adjust over time while your spend stays bounded by your credit balance and monthly cap.
 
