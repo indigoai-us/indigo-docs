@@ -21,14 +21,14 @@ The JSON body includes:
   - `starterCreditsPerVaultUsd`: `10`
   - `creditExpiryActive`: boolean indicating whether automated lot expiry enforcement is currently active (`false` until an announced effective date)
   - `starterCreditsNeverExpire`: `false`
-  - `starterCreditsValidityMonths`: `12`
-  - `creditValidityMonths`: `12` (credits roll over month to month and expire 12 months from purchase or grant)
+  - `starterCreditsValidityMonths` and `creditValidityMonths`: `12` while credit expiry is off; `null` once it is active (read the `*ValidityDays` fields instead)
+  - `starterCreditsValidityDays` and `creditValidityDays`: `30` once credit expiry is active (all credits expire 30 days after purchase or grant)
   - `monthlyIncludedCredits`: `0` and `monthlyIncludedUsd`: `0` (no recurring monthly free grant)
   - `monthlyIncludedExpiresAtCycleEnd`: `true`
   - `packCreditsRollover`: `true`
-  - `creditConsumptionOrder`: `"fifo_expiring_then_starter_then_oldest_rollover"` (oldest-expiring credits burn first)
+  - `creditConsumptionOrder`: `"fifo_expiring_then_starter_then_oldest_rollover"` (credits that expire soonest burn first)
   - `zeroBalanceBehavior`: `"pause_cloud_keep_local"`
-  - `packs[]`: all 6 rollover credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityMonths: 12`, `validityDays: 365`, and `consumptionOrder: "fifo"`
+  - `packs[]`: all 6 rollover credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityMonths` and `validityDays` (follow the expiry switch, `30` days once active), and `consumptionOrder: "fifo"`
   - `categories[]`: 6 customer-facing usage categories covering Published Add-Ons (`Cloud Bots`, `Meetings`, `Hosted AI`) and dynamic Metered Variable Services (`Team Sync & Activity`, `Cloud Storage`, `Workspace Security`)
   - `skus[]`: 6 Published Add-On headline SKUs (4 Cloud Machine tiers, with Personal `$100/mo`, Standard `$200/mo`, Power currently `$364.32/mo` transitioning to `$400/mo` on `2026-12-21T00:00:00Z`, and Dev currently `$692.95/mo` transitioning to `$800/mo` on `2026-12-21T00:00:00Z`, plus `meeting_capture_bot` at `$1.00/bot-hour` and opt-in `managed_ai_passthrough`). Core workspace and sync infrastructure services are metered dynamically in credits.
 - `signup`: `options[]` for new accounts and `selfHosted` linking to [Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/)
@@ -41,7 +41,7 @@ Every number is generated directly from the live billing rate book, so API respo
 ### Rollout timing notes
 
 - **Pre-Dec-21 Power/Dev rate schedule:** Personal (`$100/mo`) and Standard (`$200/mo`) rates are live immediately. Until `2026-12-21T00:00:00Z`, the live rate book applies the current **Power (8 GB)** (`compute_pro_8gb`, `$364.32/mo`) and **Dev (16 GB)** (`compute_power_16gb`, `$692.95/mo`) rates to all workspaces (not only existing boxes), transitioning all workspaces to `$400/mo` and `$800/mo` at **`2026-12-21T00:00:00Z`**.
-- **Credit expiry:** All credits (purchased packs, 10K starter grants, admin grants, and converted migration balances) follow a 12-month validity policy (`creditValidityMonths: 12`, `starterCreditsValidityMonths: 12`, `starterCreditsNeverExpire: false`). Automated lot expiry enforcement is not yet active (`creditExpiryActive: false`) and takes effect only after an announced effective date.
+- **Credit expiry:** All credits (purchased packs, 10K starter grants, admin grants, and converted migration balances) expire 30 days after purchase or grant once expiry is active (`creditValidityDays: 30`, `starterCreditsNeverExpire: false`). Automated lot expiry enforcement is not yet active (`creditExpiryActive: false`) and takes effect only after an announced effective date, which HQ shares with an in-app notice.
 - **Meeting Capture rate schedule:** Meeting Capture currently bills at `$1.00/bot-hour` (`1,000` credits/hr); the `$2.00/bot-hour` (`2,000` credits/hr) rate applies only after an announced effective date.
 
 ## Example (`prepaid` payload)

@@ -28,9 +28,9 @@ HQ Cloud runs on **Prepaid Rollover Credits** billed hourly across Published
 Add-Ons (Cloud Bots, Meeting Capture, opt-in Hosted AI) and Metered Variable
 Services (Workspace and Sync), with zero seat fees, zero monthly retainers, and
 zero free trials. Every new cloud vault receives a one-time 10K starter credit
-grant (`$10`, expires 12 months from grant, with no recurring monthly free
+grant (`$10`, expires 30 days from grant, with no recurring monthly free
 credits), and rollover credit packs run from `25K` (`$25`) up to `5M` (`$5,000`
-of credits for `$4,000`, `20%` off, expire 12 months from purchase). See
+of credits for `$4,000`, `20%` off, expire 30 days from purchase). See
 [Billing and usage](/hq/products/hq-pro/billing-and-usage/). Teams that need
 custom invoicing or private deployments can book a setup call instead.
 
