@@ -24,13 +24,13 @@ Cards are `lifecycle_card` messages (v1). The server sets them; clients cannot m
 
 ## Plan and billing
 
-HQ Cloud runs on **Prepaid Rollover Credits** billed hourly across Published
+HQ Cloud runs on **Prepaid Credits** billed hourly across Published
 Add-Ons (Cloud Bots, Meeting Capture, opt-in Hosted AI) and Metered Variable
 Services (Workspace and Sync), with zero seat fees, zero monthly retainers, and
 zero free trials. Every new cloud vault receives a one-time 10K starter credit
-grant (`$10`, expires 12 months from grant, with no recurring monthly free
-credits), and rollover credit packs run from `25K` (`$25`) up to `5M` (`$5,000`
-of credits for `$4,000`, `20%` off, expire 12 months from purchase). See
+grant (`$10`, expires 30 days from grant (starting December 28, 2026), with no recurring monthly free
+credits), and credit packs run from `25K` (`$25`) up to `5M` (`$5,000`
+of credits for `$4,000`, `20%` off, expire 30 days from purchase). See
 [Billing and usage](/hq/products/hq-pro/billing-and-usage/). Teams that need
 custom invoicing or private deployments can book a setup call instead.
 
@@ -40,12 +40,12 @@ card or funded balance before creation).
 
 ### Workspaces transitioning from earlier plans
 
-Existing paying workspaces move to Prepaid Rollover Credits under Option A:
-`100%` of your current paid billing cycle converts into rollover credits plus a
+Existing paying workspaces move to Prepaid Credits under Option A:
+`100%` of your current paid billing cycle converts into credits plus a
 `20%` migration bonus (at least `$25` in credits), retiring legacy flat plans
 and monthly retainers. Auto-reload stays off until a company owner or admin confirms a
 refill pack and monthly hard cap (or **No monthly cap**) in one click. See
-[Moving to prepaid rollover credits](/hq/products/hq-pro/moving-to-usage-pricing/).
+[Moving to prepaid credits](/hq/products/hq-pro/moving-to-usage-pricing/).
 
 Legacy Starter and Workforce flat plans are closed to new signups. Creating a
 hosted agent does not require a flat plan.
@@ -53,7 +53,7 @@ hosted agent does not require a flat plan.
 ## First agent
 
 Step 4 is optional and available on every account. Hosted Cloud Machines bill
-hourly from prepaid rollover credits based on machine size and require a card
+hourly from prepaid credits based on machine size and require a card
 or funded balance before creation. Self-run bots are free (`$0`). See
 [Agent sizes and billing](/hq/products/fleet-agents/sizes-and-billing/).
 

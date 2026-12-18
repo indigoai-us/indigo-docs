@@ -1,43 +1,43 @@
 ---
 title: Billing and usage
-description: Prepaid rollover credits, the one-time 10K starter grant, published Add-Ons, Metered Variable Services, auto-reload caps, the -$100 negative balance buffer, and free local options.
+description: Prepaid credits, the one-time 10K starter grant, published Add-Ons, Metered Variable Services, auto-reload caps, the -$100 negative balance buffer, and free local options.
 sidebar:
   order: 10
 ---
 
-HQ is free locally forever. In HQ Cloud, there are no seat fees, no monthly retainers, and no free trials. You pay only for the real infrastructure your workspace runs, drawn down hourly from prepaid rollover credits.
+HQ is free locally forever. In HQ Cloud, there are no seat fees, no monthly retainers, and no free trials. You pay only for the real infrastructure your workspace runs, drawn down hourly from prepaid credits.
 
 - **Zero per-seat fees:** Invite every teammate, contractor, and bot in your company for `$0` per seat.
-- **One-time 10K starter credits (`$10`) per new vault:** Every new cloud vault starts with a one-time 10K starter credit grant (`$10`) that rolls over month to month and expires 12 months from grant. There are no recurring monthly free credits.
-- **Rollover credit packs:** Buy prepaid packs from `25K` (`$25`) up to `5M` (`$5,000` of credits for `$4,000`, `20%` off; `1,000` credits = `$1.00` list). All credits (purchased packs, 10K starter grants, admin grants, and converted migration balances) roll over month to month and expire 12 months from purchase or grant.
+- **One-time 10K starter credits (`$10`) per new vault:** Every new vault starts with a one-time grant of 10K starter credits (`$10`). Starting December 28, 2026, all credits expire 30 days after purchase or grant. There are no recurring monthly free credits.
+- **Credit packs:** Buy prepaid packs from `25K` (`$25`) up to `5M` (`$5,000` of credits for `$4,000`, `20%` off; `1,000` credits = `$1.00` list). All credits, including purchased packs, 10K starter grants, admin grants and converted migration balances, expire 30 days after purchase or grant.
 - **Published Add-Ons + Metered Variable Services:** Opt-in **Add-Ons** (Cloud Bots and Outposts, Meeting Capture at `$1.00/hr`, Hosted AI, custom deploy domains) have simple published rates, while **Metered Variable Services** (`Team Sync & Activity`, `Cloud Storage`, and `Workspace Security`) draw dynamically from your credits based on usage. Every cloud service pairs with a free local alternative.
 
-Existing paying workspaces move through Option A conversion (`100%` of your current paid cycle converted to rollover credits plus a `20%` bonus, retiring flat plans and monthly retainers). See [Moving to prepaid rollover credits](/hq/products/hq-pro/moving-to-usage-pricing/) for transition details. Current machine-readable rates live in the [Pricing API](/hq/products/hq-pro/pricing-api/) and on the [pricing page](https://www.hqforwork.com/pricing).
+Existing paying workspaces move through Option A conversion (`100%` of your current paid cycle converted to credits plus a `20%` bonus, retiring flat plans and monthly retainers). See [Moving to prepaid credits](/hq/products/hq-pro/moving-to-usage-pricing/) for transition details. Current machine-readable rates live in the [Pricing API](/hq/products/hq-pro/pricing-api/) and on the [pricing page](https://www.hqforwork.com/pricing).
 
 To run HQ on your own machines with no HQ account and no cloud billing, see [Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/).
 
-## New-vault starter grant and rollover credit packs
+## New-vault starter grant and credit packs
 
-Every new cloud vault receives a **one-time 10K starter credit grant (`$10`)**. Starter credits roll over month to month and expire 12 months from grant. There is no recurring monthly free grant.
+Every new cloud vault receives a **one-time 10K starter credit grant (`$10`)**. Starter credits expire 30 days after they are granted. There is no recurring monthly free grant.
 
-No payment card is required to sign in, run HQ locally, deploy static sites, or use Direct Messages (DMs). When you use cloud services, credits burn oldest-expiring first (FIFO):
+No payment card is required to sign in, run HQ locally, deploy static sites, or use Direct Messages (DMs). When you use cloud services, HQ uses the credits that expire soonest first (FIFO):
 
 1. Credits with the earliest expiration date burn first.
 2. When expiration dates match, one-time 10K (`$10`) starter grants and promotional grants burn ahead of purchased credit packs.
-3. All credits (purchased packs, 10K starter grants, converted migration balances, and admin grants) roll over month to month and expire 12 months from purchase or grant.
+3. Starting December 28, 2026, all credits, including purchased packs, 10K starter grants, converted migration balances and admin grants, expire 30 days after purchase or grant.
 
 ### Credit pack ladder
 
-List pricing is `1,000` credits per `$1.00`. Larger packs include built-in volume discounts up to `20%` off, and all credits (purchased packs, 10K starter grants, and admin grants) roll over month to month and expire 12 months from purchase or grant.
+List pricing is `1,000` credits per `$1.00`. Larger packs include built-in volume discounts up to `20%` off, and all credits, including purchased packs, 10K starter grants and admin grants, expire 30 days after purchase or grant.
 
 | Pack | Face value | Credits granted | Volume discount | Price | Effective rate per 1k credits | Expiration |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Starter Pack** | $25 | 25,000 | 0% | $25 | $1.00 | 12 months from purchase |
-| **Team Pack** | $100 | 100,000 | 0% | $100 | $1.00 | 12 months from purchase |
-| **Growth Pack** | $500 | 500,000 | 5% | $475 | $0.95 | 12 months from purchase |
-| **Business Pack** | $1,000 | 1,000,000 | 10% | $900 | $0.90 | 12 months from purchase |
-| **Scale Pack** | $2,500 | 2,500,000 | 15% | $2,125 | $0.85 | 12 months from purchase |
-| **Enterprise Pack** | $5,000 | 5,000,000 | 20% | $4,000 | $0.80 | 12 months from purchase |
+| **Starter Pack** | $25 | 25,000 | 0% | $25 | $1.00 | 30 days from purchase |
+| **Team Pack** | $100 | 100,000 | 0% | $100 | $1.00 | 30 days from purchase |
+| **Growth Pack** | $500 | 500,000 | 5% | $475 | $0.95 | 30 days from purchase |
+| **Business Pack** | $1,000 | 1,000,000 | 10% | $900 | $0.90 | 30 days from purchase |
+| **Scale Pack** | $2,500 | 2,500,000 | 15% | $2,125 | $0.85 | 30 days from purchase |
+| **Enterprise Pack** | $5,000 | 5,000,000 | 20% | $4,000 | $0.80 | 30 days from purchase |
 
 ### Existing trials
 
@@ -84,10 +84,10 @@ Credit consumption rates for Metered Variable Services reflect dynamic infrastru
 
 You stay in full control of what your card can be charged each month:
 
-- **One-click consent confirmation:** Auto-reload never charges a saved card until a company owner or admin opens Billing, chooses a reload pack (`25K/$25` up to `$5,000` of credits for `$4,000`), sets a spending ceiling, and confirms with one click. Company owners and admins can buy rollover credit packs and configure auto-reload; company members have read-only access to the balance and usage breakdown.
+- **One-click consent confirmation:** Auto-reload never charges a saved card until a company owner or admin opens Billing, chooses a reload pack (`25K/$25` up to `$5,000` of credits for `$4,000`), sets a spending ceiling, and confirms with one click. Company owners and admins can buy credit packs and configure auto-reload; company members have read-only access to the balance and usage breakdown.
 - **Monthly hard cap or no monthly cap:** Choose a monthly hard cap (`$100` default, `$25` minimum, adjustable at any time) or explicitly select **No monthly cap** if you want reloads to continue uninterrupted. Auto-reload never exceeds your selected monthly cap.
 - **No mid-workday spike holds:** HQ never freezes your workspace in the middle of a launch or migration because usage spiked. Activity above 3x your normal pace continues debiting up to your monthly cap and sends an admin alert within 60 minutes.
-- **Fast bug refunds:** If an HQ software bug ever causes unexpected sync, database, or compute usage, HQ refunds those credits back to your balance as rollover credits promptly.
+- **Fast bug refunds:** If an HQ software bug ever causes unexpected sync, database, or compute usage, HQ promptly refunds those credits to your balance.
 
 ## Negative balance buffer and under-60-second resume
 
