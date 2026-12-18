@@ -1,6 +1,6 @@
 ---
 title: Pricing API
-description: The public GET /v1/pricing endpoint returning HQ's prepaid rollover credit packs, Published Add-Ons, Metered Variable Services categories, and signup options.
+description: The public GET /v1/pricing endpoint returning HQ's prepaid credit packs, Published Add-Ons, Metered Variable Services categories, and signup options.
 sidebar:
   order: 9
 ---
@@ -28,7 +28,7 @@ The JSON body includes:
   - `packCreditsRollover`: `true`
   - `creditConsumptionOrder`: `"fifo_expiring_then_starter_then_oldest_rollover"` (credits that expire soonest burn first)
   - `zeroBalanceBehavior`: `"pause_cloud_keep_local"`
-  - `packs[]`: all 6 rollover credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityMonths` and `validityDays` (follow the expiry switch, `30` days once active), and `consumptionOrder: "fifo"`
+  - `packs[]`: all 6 credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityMonths` and `validityDays` (follow the expiry switch, `30` days once active), and `consumptionOrder: "fifo"`
   - `categories[]`: 6 customer-facing usage categories covering Published Add-Ons (`Cloud Bots`, `Meetings`, `Hosted AI`) and dynamic Metered Variable Services (`Team Sync & Activity`, `Cloud Storage`, `Workspace Security`)
   - `skus[]`: 6 Published Add-On headline SKUs (4 Cloud Machine tiers, with Personal `$100/mo`, Standard `$200/mo`, Power currently `$364.32/mo` transitioning to `$400/mo` on `2026-12-21T00:00:00Z`, and Dev currently `$692.95/mo` transitioning to `$800/mo` on `2026-12-21T00:00:00Z`, plus `meeting_capture_bot` at `$1.00/bot-hour` and opt-in `managed_ai_passthrough`). Core workspace and sync infrastructure services are metered dynamically in credits.
 - `signup`: `options[]` for new accounts and `selfHosted` linking to [Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/)

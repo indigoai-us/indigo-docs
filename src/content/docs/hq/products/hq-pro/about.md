@@ -20,8 +20,8 @@ sidebar:
 ## In this section
 
 - [Joining a company](/hq/products/hq-pro/access/): owner and admin invites, and the demo-gated request flow for the demo sandbox
-- [Billing and usage](/hq/products/hq-pro/billing-and-usage/): prepaid rollover credits, the one-time 10K ($10) starter grant, Published Add-Ons, Metered Variable Services, auto-reload caps, and cloud machines
-- [Moving to prepaid rollover credits](/hq/products/hq-pro/moving-to-usage-pricing/): Option A transition with 100% paid-cycle conversion and a 20% migration bonus
+- [Billing and usage](/hq/products/hq-pro/billing-and-usage/): prepaid credits, the one-time 10K ($10) starter grant, Published Add-Ons, Metered Variable Services, auto-reload caps, and cloud machines
+- [Moving to prepaid credits](/hq/products/hq-pro/moving-to-usage-pricing/): Option A transition with 100% paid-cycle conversion and a 20% migration bonus
 - [Pricing API](/hq/products/hq-pro/pricing-api/): the public `GET /v1/pricing` statement
 - [Setup channel lifecycle](/hq/products/hq-pro/setup-channel-lifecycle/): #setup → company → cloud → billing → first agent in the desktop app
 
