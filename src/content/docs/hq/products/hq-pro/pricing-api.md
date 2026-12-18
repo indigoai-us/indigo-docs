@@ -41,7 +41,7 @@ Every number is generated directly from the live billing rate book, so API respo
 ### Rollout timing notes
 
 - **Pre-Dec-21 Power/Dev rate schedule:** Personal (`$100/mo`) and Standard (`$200/mo`) rates are live immediately. Until `2026-12-21T00:00:00Z`, the live rate book applies the current **Power (8 GB)** (`compute_pro_8gb`, `$364.32/mo`) and **Dev (16 GB)** (`compute_power_16gb`, `$692.95/mo`) rates to all workspaces (not only existing boxes), transitioning all workspaces to `$400/mo` and `$800/mo` at **`2026-12-21T00:00:00Z`**.
-- **Credit expiry:** All credits (purchased packs, 10K starter grants, admin grants, and converted migration balances) expire 30 days after purchase or grant once expiry is active (`creditValidityDays: 30`, `starterCreditsNeverExpire: false`). Automated lot expiry enforcement is not yet active (`creditExpiryActive: false`) and takes effect only after an announced effective date, which HQ shares with an in-app notice.
+- **Credit expiry:** All credits (purchased packs, 10K starter grants, admin grants, and converted migration balances) expire 30 days after purchase or grant once expiry turns on (December 28, 2026) (`creditValidityDays: 30`, `starterCreditsNeverExpire: false`). Automated lot expiry enforcement is not yet active (`creditExpiryActive: false`) and takes effect only after an announced effective date, which HQ shares with an in-app notice.
 - **Meeting Capture rate schedule:** Meeting Capture currently bills at `$1.00/bot-hour` (`1,000` credits/hr); the `$2.00/bot-hour` (`2,000` credits/hr) rate applies only after an announced effective date.
 
 ## Example (`prepaid` payload)
