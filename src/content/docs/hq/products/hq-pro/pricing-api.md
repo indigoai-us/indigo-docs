@@ -20,9 +20,9 @@ The JSON body includes:
   - `starterCreditsPerVault`: `10000` (`$10` one-time starter grant per new vault)
   - `starterCreditsPerVaultUsd`: `10`
   - `creditExpiryActive`: `false` until HQ turns on 30-day credit expiry, and `true` after. Once it is `true`, the validity fields below describe credits bought or granted from then on. Credits held with no end date when 30-day expiry starts never expire.
-  - `starterCreditsNeverExpire`: `false`
+  - `starterCreditsNeverExpire`: `false` in both states. This is the API's literal field name, and the expiry rules below describe how starter credits actually behave.
   - `starterCreditsValidityMonths` and `creditValidityMonths`: `12` while `creditExpiryActive` is `false`, and `null` once it is `true` (read the `*ValidityDays` fields instead)
-  - `starterCreditsValidityDays` and `creditValidityDays`: `30` once `creditExpiryActive` is `true` (credits bought or granted from then on expire 30 days after purchase or grant)
+  - `starterCreditsValidityDays` and `creditValidityDays`: `365` while `creditExpiryActive` is `false`, and `30` once it is `true` (credits bought or granted from then on expire 30 days after purchase or grant)
   - `monthlyIncludedCredits`: `0` and `monthlyIncludedUsd`: `0` (no recurring monthly free grant)
   - `monthlyIncludedExpiresAtCycleEnd`: `true`
   - `packCreditsRollover`: `true` while `creditExpiryActive` is `false`, and `false` once it is `true`
@@ -41,7 +41,7 @@ Every number is generated directly from the live billing rate book, so API respo
 ### Rollout timing notes
 
 - **Pre-Dec-21 Power/Dev rate schedule:** Personal (`$100/mo`) and Standard (`$200/mo`) rates are live immediately. Until `2026-12-21T00:00:00Z`, the live rate book applies the current **Power (8 GB)** (`compute_pro_8gb`, `$364.32/mo`) and **Dev (16 GB)** (`compute_power_16gb`, `$692.95/mo`) rates to all workspaces (not only existing boxes), transitioning all workspaces to `$400/mo` and `$800/mo` at **`2026-12-21T00:00:00Z`**.
-- **Credit expiry:** HQ is moving to 30-day credit expiry. `creditExpiryActive` is `false` until it starts and `true` after. Once it starts, credits bought or granted from then on, including packs, starter credits and admin grants, expire 30 days after purchase or grant (`creditValidityDays: 30`), and HQ uses the ones that expire soonest first. Credits held with no end date when 30-day expiry starts never expire. HQ shows a notice at least 7 days before any credits expire.
+- **Credit expiry:** HQ is moving to 30-day credit expiry. `creditExpiryActive` is `false` until it starts and `true` after. Once it starts, credits bought or granted from then on, including packs, starter credits and admin grants, expire 30 days after purchase or grant (`creditValidityDays: 30`), and HQ uses the ones that expire soonest first. Credits held with no end date when 30-day expiry starts never expire. Before any credits expire, HQ shows you a notice in the app at least 7 days ahead.
 - **Meeting Capture rate schedule:** Meeting Capture currently bills at `$1.00/bot-hour` (`1,000` credits/hr); the `$2.00/bot-hour` (`2,000` credits/hr) rate applies only after an announced effective date.
 
 ### Credit expiry fields, before and after
@@ -51,7 +51,11 @@ While `creditExpiryActive` is `false`, as the API returns today:
 ```json
 {
   "creditExpiryActive": false,
+  "starterCreditsNeverExpire": false,
+  "starterCreditsValidityMonths": 12,
   "creditValidityMonths": 12,
+  "starterCreditsValidityDays": 365,
+  "creditValidityDays": 365,
   "packCreditsRollover": true,
   "packs": [
     { "id": "starter_25", "rollover": true, "validityMonths": 12, "validityDays": 365 }
@@ -59,12 +63,17 @@ While `creditExpiryActive` is `false`, as the API returns today:
 }
 ```
 
+The 12-month figure is what the price list publishes today, while credits bought before 30-day expiry starts are stored with no end date and do not expire.
+
 Once `creditExpiryActive` is `true`, for credits bought or granted from then on:
 
 ```json
 {
   "creditExpiryActive": true,
+  "starterCreditsNeverExpire": false,
+  "starterCreditsValidityMonths": null,
   "creditValidityMonths": null,
+  "starterCreditsValidityDays": 30,
   "creditValidityDays": 30,
   "packCreditsRollover": false,
   "packs": [
@@ -91,6 +100,8 @@ Shortened example of the `prepaid` object returned by `GET /v1/pricing` while `c
     "starterCreditsNeverExpire": false,
     "starterCreditsValidityMonths": 12,
     "creditValidityMonths": 12,
+    "starterCreditsValidityDays": 365,
+    "creditValidityDays": 365,
     "monthlyIncludedCredits": 0,
     "monthlyIncludedUsd": 0,
     "monthlyIncludedExpiresAtCycleEnd": true,
