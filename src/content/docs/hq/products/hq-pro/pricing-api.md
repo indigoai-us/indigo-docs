@@ -19,16 +19,16 @@ The JSON body includes:
   - `currency`: `"USD"`, `creditsPerUsd`: `1000`, `seatPriceUsd`: `0`
   - `starterCreditsPerVault`: `10000` (`$10` one-time starter grant per new vault)
   - `starterCreditsPerVaultUsd`: `10`
-  - `creditExpiryActive`: boolean indicating whether automated lot expiry enforcement is currently active (`false` until an announced effective date)
+  - `creditExpiryActive`: `false` until HQ turns on 30-day credit expiry, and `true` after. Once it is `true`, the validity fields below describe credits bought or granted from then on. Credits held with no end date when 30-day expiry starts never expire.
   - `starterCreditsNeverExpire`: `false`
-  - `starterCreditsValidityMonths` and `creditValidityMonths`: `12` while credit expiry is off; `null` once it is active (read the `*ValidityDays` fields instead)
-  - `starterCreditsValidityDays` and `creditValidityDays`: `30` once credit expiry is active (all credits expire 30 days after purchase or grant)
+  - `starterCreditsValidityMonths` and `creditValidityMonths`: `12` while `creditExpiryActive` is `false`, and `null` once it is `true` (read the `*ValidityDays` fields instead)
+  - `starterCreditsValidityDays` and `creditValidityDays`: `30` once `creditExpiryActive` is `true` (credits bought or granted from then on expire 30 days after purchase or grant)
   - `monthlyIncludedCredits`: `0` and `monthlyIncludedUsd`: `0` (no recurring monthly free grant)
   - `monthlyIncludedExpiresAtCycleEnd`: `true`
-  - `packCreditsRollover`: `true`
-  - `creditConsumptionOrder`: `"fifo_expiring_then_starter_then_oldest_rollover"` (credits that expire soonest burn first)
+  - `packCreditsRollover`: `true` while `creditExpiryActive` is `false`, and `false` once it is `true`
+  - `creditConsumptionOrder`: `"fifo_expiring_then_starter_then_oldest_rollover"` (credits that expire soonest are used first)
   - `zeroBalanceBehavior`: `"pause_cloud_keep_local"`
-  - `packs[]`: all 6 credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover: true`, `validityMonths` and `validityDays` (follow the expiry switch, `30` days once active), and `consumptionOrder: "fifo"`
+  - `packs[]`: all 6 credit packs (`starter_25`, `team_100`, `growth_500`, `business_1000`, `scale_2500`, `enterprise_5000`), each with `id`, `name`, `faceUsd`, `faceCents`, `discountPct`, `priceUsd`, `priceCents`, `creditsGranted`, `effectiveUsdPer1kCredits`, `effectiveCentsPer1k`, `rollover` (`true` while `creditExpiryActive` is `false`, `false` once it is `true`), `validityMonths` and `validityDays` (`12` and `365` while `creditExpiryActive` is `false`; `null` and `30` once it is `true`), and `consumptionOrder: "fifo"`
   - `categories[]`: 6 customer-facing usage categories covering Published Add-Ons (`Cloud Bots`, `Meetings`, `Hosted AI`) and dynamic Metered Variable Services (`Team Sync & Activity`, `Cloud Storage`, `Workspace Security`)
   - `skus[]`: 6 Published Add-On headline SKUs (4 Cloud Machine tiers, with Personal `$100/mo`, Standard `$200/mo`, Power currently `$364.32/mo` transitioning to `$400/mo` on `2026-12-21T00:00:00Z`, and Dev currently `$692.95/mo` transitioning to `$800/mo` on `2026-12-21T00:00:00Z`, plus `meeting_capture_bot` at `$1.00/bot-hour` and opt-in `managed_ai_passthrough`). Core workspace and sync infrastructure services are metered dynamically in credits.
 - `signup`: `options[]` for new accounts and `selfHosted` linking to [Use HQ free, self-hosted or on-prem](/hq/guide/use-hq-for-free/)
@@ -41,12 +41,41 @@ Every number is generated directly from the live billing rate book, so API respo
 ### Rollout timing notes
 
 - **Pre-Dec-21 Power/Dev rate schedule:** Personal (`$100/mo`) and Standard (`$200/mo`) rates are live immediately. Until `2026-12-21T00:00:00Z`, the live rate book applies the current **Power (8 GB)** (`compute_pro_8gb`, `$364.32/mo`) and **Dev (16 GB)** (`compute_power_16gb`, `$692.95/mo`) rates to all workspaces (not only existing boxes), transitioning all workspaces to `$400/mo` and `$800/mo` at **`2026-12-21T00:00:00Z`**.
-- **Credit expiry:** All credits (purchased packs, 10K starter grants, admin grants, and converted migration balances) expire 30 days after purchase or grant once expiry turns on (December 28, 2026) (`creditValidityDays: 30`, `starterCreditsNeverExpire: false`). Automated lot expiry enforcement is not yet active (`creditExpiryActive: false`) and takes effect only after an announced effective date, which HQ shares with an in-app notice.
+- **Credit expiry:** HQ is moving to 30-day credit expiry. `creditExpiryActive` is `false` until it starts and `true` after. Once it starts, credits bought or granted from then on, including packs, starter credits and admin grants, expire 30 days after purchase or grant (`creditValidityDays: 30`), and HQ uses the ones that expire soonest first. Credits held with no end date when 30-day expiry starts never expire. HQ shows a notice at least 7 days before any credits expire.
 - **Meeting Capture rate schedule:** Meeting Capture currently bills at `$1.00/bot-hour` (`1,000` credits/hr); the `$2.00/bot-hour` (`2,000` credits/hr) rate applies only after an announced effective date.
+
+### Credit expiry fields, before and after
+
+While `creditExpiryActive` is `false`, as the API returns today:
+
+```json
+{
+  "creditExpiryActive": false,
+  "creditValidityMonths": 12,
+  "packCreditsRollover": true,
+  "packs": [
+    { "id": "starter_25", "rollover": true, "validityMonths": 12, "validityDays": 365 }
+  ]
+}
+```
+
+Once `creditExpiryActive` is `true`, for credits bought or granted from then on:
+
+```json
+{
+  "creditExpiryActive": true,
+  "creditValidityMonths": null,
+  "creditValidityDays": 30,
+  "packCreditsRollover": false,
+  "packs": [
+    { "id": "starter_25", "rollover": false, "validityMonths": null, "validityDays": 30 }
+  ]
+}
+```
 
 ## Example (`prepaid` payload)
 
-Shortened example of the `prepaid` object returned by `GET /v1/pricing`:
+Shortened example of the `prepaid` object returned by `GET /v1/pricing` while `creditExpiryActive` is `false`:
 
 ```json
 {
