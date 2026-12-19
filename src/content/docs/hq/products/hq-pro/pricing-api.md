@@ -63,7 +63,7 @@ While `creditExpiryActive` is `false`, as the API returns today:
 }
 ```
 
-The 12-month figure is what the price list publishes today, while credits bought before 30-day expiry starts are stored with no end date and do not expire.
+The API publishes 12 months today, but credits you get before 30-day expiry starts are stored with no end date and never expire.
 
 Once `creditExpiryActive` is `true`, for credits bought or granted from then on:
 
