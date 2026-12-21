@@ -87,6 +87,46 @@ Older versions of the engine wrote a sibling `<file>.conflict-<timestamp>-<machi
 
 Everything parked lands in `.hq/conflict-backups/`, so no content is destroyed. The command is local-only and needs no cloud sign-in.
 
+{/* DRAFT: do not publish before the company safe-deletes rollout. */}
+
+## Deleting files
+
+Deleting a synced file on your computer takes it off that computer only. The file stays in your company's HQ and on your teammates' computers, and sync won't bring it back to yours. This is true however you delete it (Finder, the terminal, or an AI tool) and whatever your role, owners and admins included.
+
+:::note
+Safe deletes is being switched on one company at a time. Until it's on for your company, deleting a synced file locally can still remove it from HQ.
+:::
+
+### Delete a file for everyone
+
+To remove a file from HQ itself, preview the delete first:
+
+```bash
+hq files delete reports/q3/old-summary.pdf --company <slug> --dry-run
+```
+
+The preview lists every file that would go. Run the same command without `--dry-run` to delete; HQ asks you to confirm before anything is removed. Deleting more than 1,000 files asks you to type a confirmation.
+
+If you already deleted files locally and want them gone from HQ too, run `hq files delete --off-device [folder] --company <slug>`. It previews the files you removed from this computer and deletes them from HQ after you confirm.
+
+### Undo a delete
+
+Every delete made with `hq files delete` is logged. Find it with `hq sync activity --batches`, then run `hq sync undo <batch-id> --actor <uid>` to bring the files back.
+
+### See what isn't syncing
+
+`hq sync off --list` shows every file and folder that isn't syncing to this computer and why. To bring one back, run `hq sync on <path>`.
+
+HQ core files and folders your admin marks as required always come back, even if you delete them locally.
+
+### Free up space
+
+Deleting files locally is a supported way to free space. The files stay in HQ, and `hq sync on <path>` brings them back when you need them.
+
+### Hosted agents and Outposts
+
+On hosted agents and Outposts, safe deletes is off by default, so a local delete there also deletes the file from HQ. Each computer has its own switch, `hq sync deletes on|off|status`. Turning it on needs write or admin access to the vault, or the owner or admin role, and anyone can turn it off.
+
 ## What Syncs
 
 | Vault | What it holds |
