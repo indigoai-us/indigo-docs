@@ -25,6 +25,8 @@ jobs:
           node-version: "22"
       - name: Check plan copy and negative controls
         run: node scripts/check-workforce-plan-copy.mjs
+      - name: Check credit expiry copy
+        run: node scripts/check-credit-expiry-copy.mjs
 
   internal-links:
     name: Internal link check
