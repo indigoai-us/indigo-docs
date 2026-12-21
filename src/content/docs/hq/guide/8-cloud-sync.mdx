@@ -125,7 +125,7 @@ Deleting files locally is a supported way to free space. The files stay in HQ, a
 
 ### Hosted agents and Outposts
 
-On hosted agents and Outposts, safe deletes is off by default, so a local delete there also deletes the file from HQ. Each computer has its own switch, `hq sync deletes on|off|status`. Turning it on needs write or admin access to the vault, or the owner or admin role, and anyone can turn it off.
+Hosted agents and Outposts send their local deletes to HQ by default, so deleting a file there also deletes it from HQ. Each computer has its own switch for this, `hq sync deletes on|off|status`. When it's on, deletes on that computer reach HQ, and it's off by default on people's computers. Turning it on needs write or admin access to the vault, or the owner or admin role, and anyone can turn it off.
 
 ## What Syncs
 
