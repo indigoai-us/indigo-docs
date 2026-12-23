@@ -87,14 +87,13 @@ Older versions of the engine wrote a sibling `<file>.conflict-<timestamp>-<machi
 
 Everything parked lands in `.hq/conflict-backups/`, so no content is destroyed. The command is local-only and needs no cloud sign-in.
 
-{/* DRAFT: do not publish before the company safe-deletes rollout. */}
 
 ## Deleting files
 
 Deleting a synced file on your computer takes it off that computer only. The file stays in your company's HQ and on your teammates' computers, and sync won't bring it back to yours. This is true however you delete it (Finder, the terminal, or an AI tool) and whatever your role, owners and admins included.
 
 :::note
-Safe deletes is being switched on one company at a time. Until it's on for your company, deleting a synced file locally can still remove it from HQ.
+This applies to company vaults on an up-to-date HQ. In your personal vault, deleting a synced file still removes it from HQ. Run `hq sync deletes status` to see how each vault on this computer behaves.
 :::
 
 ### Delete a file for everyone
