@@ -169,6 +169,16 @@ the cloud". Older versions of the HQ CLI do not check these settings, so
 don't run `hq sync` yourself.
 </Aside>
 
+
+### Free up space without turning sync off
+
+You don't have to turn sync off to get space back. Once safe deletes is on for
+your company, you can delete synced files or folders on this computer. The
+files stay in HQ and on your teammates' computers, and sync doesn't download
+them again. Run `hq sync off --list` to see what this computer has stopped
+syncing, and `hq sync on <path>` to get a file or folder back. See
+[Deleting files](/hq/guide/8-cloud-sync/#deleting-files).
+
 ## What needs HQ cloud
 
 These features use the HQ cloud and need an HQ sign-in.
