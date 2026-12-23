@@ -30,9 +30,7 @@ Services (Workspace and Sync), with zero seat fees, zero monthly retainers, and
 zero free trials. Every new cloud vault gets 10,000 starter credits ($10),
 with no recurring monthly free credits, and credit packs run from 25,000
 credits ($25) up to 5,000,000 credits ($5,000 of credits for $4,000, 20% off).
-Once HQ moves to 30-day credit expiry, new credits expire 30 days after you buy
-or receive them, and credits you hold with no end date when it starts never
-expire. See
+See
 [Billing and usage](/hq/products/hq-pro/billing-and-usage/). Teams that need
 custom invoicing or private deployments can book a setup call instead.
 
