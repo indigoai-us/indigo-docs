@@ -35,8 +35,19 @@ Not every existing vault has its own key yet. Some existing vaults use a shared 
 Where a vault has its own key, decrypting its objects requires access to that specific key, which the access-brokering layer grants only to that tenant's authorized members. For vaults on the shared key or SSE-S3, separation between tenants rests on the bucket boundary and the scoped STS session described below.
 
 :::note[Trust model, stated honestly]
-Per-tenant keys are Indigo-managed AWS KMS keys. Indigo can, by necessity, operate the service on customer data (for example, to sync and serve it). HQ does not currently offer customer-managed keys (BYOK) or end-to-end (client-side) encryption where Indigo cannot decrypt. BYOK and E2E options are noted on the [Compliance Roadmap](/hq/security/10-compliance-roadmap/). We would rather state this clearly than imply a zero-knowledge model we do not provide.
+Per-tenant keys are HQ-managed AWS KMS keys by default. HQ can, by necessity, operate the service on customer data (for example, to sync and serve it). Enterprise customers can ask for a customer-managed key instead, as described below. HQ does not offer end-to-end (client-side) encryption where HQ cannot decrypt. We would rather state this clearly than imply a zero-knowledge model we do not provide.
 :::
+
+## Customer-managed keys (Enterprise)
+
+Enterprise customers can ask to encrypt their company vault and company secrets with a KMS key in their own AWS account instead of an HQ-managed key. Security reviewers often call this BYOK. HQ sets it up with the customer on request, and it is not a self-serve setting.
+
+- **How it works.** The customer creates a symmetric KMS key in their own AWS account, in us-east-1, from a CloudFormation template HQ provides. The key policy lets HQ's AWS account use the key only through Amazon S3 on that company's vault bucket and through AWS Systems Manager Parameter Store on that company's secrets. HQ runs no IAM role in the customer's account.
+- **Switching over.** HQ tests the key, makes it the vault bucket's default key, and re-encrypts the current version of every file and every company secret with it in the background while the team keeps working. Older versions of files stay on the previous HQ-managed key, which HQ disables when the switch finishes.
+- **What it covers.** Company vault files and company secrets. Memberships and access rules, the search index, connected-app tokens and members' personal vaults stay on HQ-managed keys.
+- **Revoking access.** The customer can disable the key, or remove HQ's statements from the key policy, at any time without HQ. In a production test on 2026-11-09, new file reads and secret reads failed within about a minute, and HQ marked the company as revoked within one 5-minute health check. Turning the key back on restores access within the same window, with nothing to re-encrypt.
+- **Audit.** Every use of the key by HQ is recorded in the customer's own AWS CloudTrail.
+- **Switching back.** HQ can move the company back to an HQ-managed key on request. The customer should keep their key until HQ confirms the move is complete.
 
 ## Access brokered by scoped, short-lived credentials
 
@@ -82,6 +93,6 @@ Cross-tenant isolation is not just an architectural claim — it is a gate in th
 ## Honest limitations
 
 - Isolation depends on the per-request session policy being scoped correctly; we mitigate this with fail-closed defaults, the test gates above, and audit logging of every credential issuance, and we are working to add principal-scoped storage policies as an additional, redundant backstop.
-- Per-tenant keys are Indigo-managed (no BYOK / E2E today).
+- Per-tenant keys are HQ-managed by default. Customer-managed keys are an Enterprise option set up on request, and they cover the company vault and company secrets only. End-to-end encryption is not offered.
 - Some existing vaults share an Indigo-managed KMS key or use SSE-S3 until they are re-keyed.
 - Certain internal administrative and maintenance functions operate with broader scope than a normal tenant session; these are restricted to vetted staff/automation and recorded in the audit trail. Narrowing them further is tracked on the roadmap.

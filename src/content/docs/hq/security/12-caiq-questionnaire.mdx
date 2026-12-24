@@ -65,7 +65,7 @@ This page pre-answers the common questions a security reviewer asks, organized b
 | Is data encrypted at rest? | ✅ | New vaults: SSE-KMS with a dedicated customer-managed key, annual rotation. Some existing vaults: a shared Indigo-managed KMS key or SSE-S3 (AES-256) until re-keyed. Customer secrets: SSM `SecureString` with the AWS-managed SSM key. |
 | Is data encrypted in transit? | ✅ | TLS enforced; storage denies non-TLS requests. |
 | Are encryption keys managed securely? | ✅ | AWS KMS; vault keys tagged + IAM-gated; the control-plane key and shared vault key are protected against deletion. |
-| Customer-managed keys (BYOK) / end-to-end encryption? | ❌ | Keys are Indigo-managed; no BYOK/E2E today (on roadmap). Stated plainly in [Tenant Isolation](/hq/security/3-tenant-isolation/). |
+| Customer-managed keys (BYOK) / end-to-end encryption? | 🟡 | Customer-managed keys are available to Enterprise customers on request. The key lives in the customer's own AWS account, HQ can use it only through S3 on that company's vault bucket and SSM on that company's secrets, and the customer can revoke HQ's use of it without HQ. It covers the company vault and company secrets. End-to-end (client-side) encryption is not offered. See [Tenant Isolation](/hq/security/3-tenant-isolation/#customer-managed-keys-enterprise). |
 | Is a minimum TLS version pinned everywhere? | 🟡 | TLS enforced; uniform minimum-version pinning across all surfaces on roadmap. |
 
 ## GRC — Governance, Risk & Compliance

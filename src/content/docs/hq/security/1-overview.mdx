@@ -140,7 +140,7 @@ State these plainly during review:
 - HQ Cloud runs in a **single AWS region** with no automated cross-region failover; formal RPO/RTO targets and tested restore drills are being finalized.
 - **Native in-platform MFA is not available**; MFA is enforced through the customer's identity provider.
 - **Refresh-token rotation is not yet enabled.**
-- Customer-owned keys (BYOK) and end-to-end (zero-knowledge) encryption are not offered; tenant keys are Indigo-managed in AWS KMS.
+- Tenant keys are HQ-managed in AWS KMS by default. Customer-managed keys (BYOK) are available to Enterprise customers on request and cover the company vault and company secrets only ([Tenant Isolation](/hq/security/3-tenant-isolation/#customer-managed-keys-enterprise)). End-to-end (zero-knowledge) encryption is not offered.
 - Not every existing vault has its own KMS key yet; some use a shared Indigo-managed key or SSE-S3 until they are re-keyed.
 - S3 data access is recorded through best-effort S3 server access logs, not CloudTrail data events.
 - Dependabot covers the hq-pro, hq-cli, and hq-desktop-app repositories only; SBOM generation is not implemented.
