@@ -47,13 +47,14 @@ A minimum TLS version (e.g., TLS 1.2+) is not yet pinned uniformly in code acros
 ## Key management
 
 - Per-vault CMKs are created when a new vault is provisioned, tagged so that IAM can gate KMS operations on the tag, and used as the bucket's default encryption key. Existing vaults keep their current key until a separate re-keying migration moves them.
+- Enterprise customers can ask for a customer-managed key, a KMS key in their own AWS account that encrypts their company vault and company secrets in place of the HQ-managed key and that they can revoke without HQ. See [Customer-managed keys](/hq/security/3-tenant-isolation/#customer-managed-keys-enterprise).
 - A separate, dedicated key protects control-plane databases.
 - A dedicated symmetric master key (held in AWS Secrets Manager) protects HQ's capability tokens. This key is environment-scoped; isolating it further per-tenant is noted on the roadmap.
 - The control-plane key and the shared vault key are protected against accidental deletion in infrastructure code, and the shared vault key's policy denies key deletion and disabling to every principal except the account root.
 
 ## Secrets management
 
-- Customer secrets managed through HQ Secrets are stored as AWS SSM Parameter Store `SecureString` parameters, encrypted with the AWS-managed SSM key (`aws/ssm`), not a per-tenant key.
+- Customer secrets managed through HQ Secrets are stored as AWS SSM Parameter Store `SecureString` parameters, encrypted with the AWS-managed SSM key (`aws/ssm`), not a per-tenant key. Companies on a customer-managed key (Enterprise) have their company secrets encrypted with that key instead.
 - Application secrets are stored in AWS SSM Parameter Store (SecureString) and AWS Secrets Manager, injected at deploy time or read at runtime.
 - In the primary application, secret values are bound at deployment and the runtime roles are not granted broad `ssm:GetParameter`, reducing runtime exposure.
 - Human-held secrets (the source of truth for credentials) live in HQ Secrets, HQ's own encrypted secrets-management system; credentials are referenced, never pasted inline or committed.
