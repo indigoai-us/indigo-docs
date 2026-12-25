@@ -90,11 +90,17 @@ Everything parked lands in `.hq/conflict-backups/`, so no content is destroyed. 
 
 ## Deleting files
 
-Deleting a synced file on your computer takes it off that computer only. The file stays in your company's HQ and on your teammates' computers, and sync won't bring it back to yours. This is true however you delete it (Finder, the terminal, or an AI tool) and whatever your role, owners and admins included.
+In a company folder, deleting a synced file on your computer takes it off that computer only. The file stays in your company's HQ and on your teammates' computers, and sync won't bring it back to yours. This is true however you delete it (Finder, the terminal, or an AI tool) and whatever your role, owners and admins included.
 
-:::note
-This applies to company vaults on an up-to-date HQ. In your personal vault, deleting a synced file still removes it from HQ. Run `hq sync deletes status` to see how each vault on this computer behaves.
+:::caution[When a delete goes further]
+In your personal vault, deleting a synced file removes it from HQ and from your other computers. A company file is also deleted for everyone if delete sync is on for that company on your computer, and an out-of-date HQ can delete it for everyone too.
+
+Before you delete a lot of files, run `hq sync deletes status`. "Delete sync off" next to a company means that your deletes stay on this computer. If the company isn't listed, update HQ first.
 :::
+
+### Move or rename a file
+
+Moving or renaming a file inside a company folder changes it for everyone in that company, because sync repeats the move in HQ and on your teammates' computers. If you move a file out of the company folder, sync treats that as a delete on your computer, so your teammates keep their copy.
 
 ### Delete a file for everyone
 
@@ -110,7 +116,9 @@ If you already deleted files locally and want them gone from HQ too, run `hq fil
 
 ### Undo a delete
 
-Every delete made with `hq files delete` is logged. Find it with `hq sync activity --batches`, then run `hq sync undo <batch-id> --actor <uid>` to bring the files back.
+Every delete made with `hq files delete` is logged. Find it with `hq sync activity --batches`, which prints the exact `hq sync undo` command for each one, and run that command to bring the files back. A large delete can take more than one run, and HQ tells you when to run it again.
+
+To bring back a single file, run `hq files restore <path> --company <slug>`, or add `--personal` instead of `--company` for your personal vault. `hq files versions` takes the same options and lists the earlier versions you can restore.
 
 ### See what isn't syncing
 
@@ -120,7 +128,15 @@ HQ core files and folders your admin marks as required always come back, even if
 
 ### Free up space
 
-Deleting files locally is a supported way to free space. The files stay in HQ, and `hq sync on <path>` brings them back when you need them.
+To free space, use `hq storage offload` instead of deleting files. It works in company folders and in your personal vault, and the files stay in HQ. Preview it first:
+
+```bash
+hq storage offload --current companies/<slug> --dry-run
+```
+
+The preview lists files of 50 MB or more that nobody has changed on this computer for 14 days. Run the same command without `--dry-run` to replace each one with a small placeholder. When you need a file again, run `hq storage fetch <path>`. Use `--min-size` and `--idle-days` to pick smaller or newer files.
+
+You can also delete company files from your computer once `hq sync deletes status` shows delete sync off for that company. `hq sync on <path>` brings them back. Don't delete files from your personal vault to free space, because that removes them from HQ too.
 
 ### Hosted agents and Outposts
 
