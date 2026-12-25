@@ -2,7 +2,8 @@
   "framework": "astro",
   "git": {
     "deploymentEnabled": {
-      "main": false
+      "main": false,
+      "retire/skills-docs-deletes": false
     }
   }
 }
